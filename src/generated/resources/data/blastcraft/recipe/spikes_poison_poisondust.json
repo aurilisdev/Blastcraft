@@ -8,12 +8,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "blastcraft:spike"
-    },
-    {
-      "tag": "c:dusts/poison"
-    }
+    "blastcraft:spike",
+    "#c:dusts/poison"
   ],
   "result": {
     "count": 1,

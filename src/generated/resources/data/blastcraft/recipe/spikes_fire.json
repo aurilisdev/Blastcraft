@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "blastcraft:spike"
-    },
-    {
-      "item": "minecraft:fire_charge"
-    }
+    "blastcraft:spike",
+    "minecraft:fire_charge"
   ],
   "result": {
     "count": 1,

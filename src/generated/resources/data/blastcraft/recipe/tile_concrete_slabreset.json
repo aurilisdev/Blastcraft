@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "blastcraft:concretetile_slab"
-    },
-    {
-      "item": "blastcraft:concretetile_slab"
-    }
+    "blastcraft:concretetile_slab",
+    "blastcraft:concretetile_slab"
   ],
   "result": {
     "count": 1,

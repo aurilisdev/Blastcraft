@@ -16,14 +16,12 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import voltaic.common.block.BlockCustomGlass;
 
 public class BlastcraftBlockTagsProvider extends BlockTagsProvider {
 
-    public BlastcraftBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider,
-	    ExistingFileHelper existingFileHelper) {
-	super(output, lookupProvider, Blastcraft.ID, existingFileHelper);
+    public BlastcraftBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+	super(output, lookupProvider, Blastcraft.ID);
     }
 
     @Override

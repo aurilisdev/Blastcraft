@@ -1,6 +1,9 @@
 package blastcraft.common.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -17,8 +20,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class BlockSpike extends Block {
 
-    public BlockSpike() {
-	super(Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(1F).sound(SoundType.METAL).noOcclusion());
+    // 1.21.4: Block.<init> consumes Properties.setId(...), so every registrable
+    // block needs its id threaded in before construction.
+    public BlockSpike(ResourceLocation id) {
+	super(Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(1F).sound(SoundType.METAL).noOcclusion()
+		.setId(ResourceKey.create(Registries.BLOCK, id)));
     }
 
     @Override
@@ -34,6 +40,10 @@ public class BlockSpike extends Block {
     }
 
     public static class BlockSpikeFire extends BlockSpike {
+	public BlockSpikeFire(ResourceLocation id) {
+	    super(id);
+	}
+
 	@Override
 	public void stepOn(Level worldIn, BlockPos pos, BlockState state, Entity entityIn) {
 	    if (entityIn instanceof LivingEntity) {
@@ -44,6 +54,10 @@ public class BlockSpike extends Block {
     }
 
     public static class BlockSpikePoison extends BlockSpike {
+	public BlockSpikePoison(ResourceLocation id) {
+	    super(id);
+	}
+
 	@Override
 	public void stepOn(Level worldIn, BlockPos pos, BlockState state, Entity entityIn) {
 	    if (entityIn instanceof LivingEntity l) {

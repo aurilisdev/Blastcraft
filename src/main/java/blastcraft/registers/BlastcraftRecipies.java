@@ -26,7 +26,11 @@ public class BlastcraftRecipies {
     /* RECIPE SERIALIZERS */
 
     // O2O
-    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<?>> BLAST_COMPRESSOR_SERIALIZER = RECIPE_SERIALIZER
+    // 1.21.4: typed to the concrete recipe class (as in the Electrodynamics port)
+    // so the
+    // Recipe<VoltaicRecipe>-generic accessors on BlastCompressorRecipe can return
+    // it.
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BlastCompressorRecipe>> BLAST_COMPRESSOR_SERIALIZER = RECIPE_SERIALIZER
 	    .register(BlastCompressorRecipe.RECIPE_GROUP,
-		    () -> new Item2ItemRecipeSerializer<>(BlastCompressorRecipe::new));
+		    () -> new Item2ItemRecipeSerializer<BlastCompressorRecipe>(BlastCompressorRecipe::new));
 }

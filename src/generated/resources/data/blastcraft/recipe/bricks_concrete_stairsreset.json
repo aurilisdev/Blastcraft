@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "blastcraft:concretebricks_stairs"
-    }
+    "blastcraft:concretebricks_stairs"
   ],
   "result": {
     "count": 1,

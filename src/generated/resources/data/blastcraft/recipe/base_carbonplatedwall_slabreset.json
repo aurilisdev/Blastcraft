@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "blastcraft:carbonplatedwallbase_slab"
-    },
-    {
-      "item": "blastcraft:carbonplatedwallbase_slab"
-    }
+    "blastcraft:carbonplatedwallbase_slab",
+    "blastcraft:carbonplatedwallbase_slab"
   ],
   "result": {
     "count": 1,

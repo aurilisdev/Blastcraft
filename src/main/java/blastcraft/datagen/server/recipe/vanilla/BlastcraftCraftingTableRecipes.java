@@ -9,6 +9,7 @@ import blastcraft.common.block.subtype.SubtypeRawBlastproofWall;
 import blastcraft.common.block.subtype.SubtypeWallingGlass;
 import blastcraft.common.tag.BlastcraftTags;
 import blastcraft.registers.BlastcraftItems;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
@@ -27,9 +28,9 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
     private static final NotCondition ELECTRO_NOT_LOADED = new NotCondition(ELECTRO_LOADED);
 
     @Override
-    public void addRecipes(RecipeOutput output) {
+    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
 
-	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEM_CAMOFLAGE.get(), 12)
+	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEM_CAMOFLAGE.get(), 12, registries)
 		//
 		.addPattern("WGW")
 		//
@@ -43,7 +44,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(Blastcraft.ID, "camoflage", output);
 
-	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEM_GLASSPRESSUREPLATE.get(), 1)
+	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEM_GLASSPRESSUREPLATE.get(), 1, registries)
 		//
 		.addPattern("GG")
 		//
@@ -51,7 +52,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(Blastcraft.ID, "glass_pressureplate", output);
 
-	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEM_SPIKE.get(), 6)
+	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEM_SPIKE.get(), 6, registries)
 		//
 		.addPattern("CGC")
 		//
@@ -67,7 +68,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(Blastcraft.ID, "spikes_regular_electro", output);
 
-	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEM_SPIKE.get(), 6)
+	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEM_SPIKE.get(), 6, registries)
 		//
 		.addPattern("CGC")
 		//
@@ -83,7 +84,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(Blastcraft.ID, "spikes_regular_noelectro", output);
 
-	ShapelessCraftingRecipeBuilder.start(BlastcraftItems.ITEM_FIRESPIKE.get(), 1)
+	ShapelessCraftingRecipeBuilder.start(BlastcraftItems.ITEM_FIRESPIKE.get(), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEM_SPIKE.get())
 		//
@@ -91,7 +92,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(Blastcraft.ID, "spikes_fire", output);
 
-	ShapelessCraftingRecipeBuilder.start(BlastcraftItems.ITEM_POISONSPIKE.get(), 1)
+	ShapelessCraftingRecipeBuilder.start(BlastcraftItems.ITEM_POISONSPIKE.get(), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEM_SPIKE.get())
 		//
@@ -101,7 +102,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(Blastcraft.ID, "spikes_poison_spidereye", output);
 
-	ShapelessCraftingRecipeBuilder.start(BlastcraftItems.ITEM_POISONSPIKE.get(), 1)
+	ShapelessCraftingRecipeBuilder.start(BlastcraftItems.ITEM_POISONSPIKE.get(), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEM_SPIKE.get())
 		//
@@ -111,7 +112,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(Blastcraft.ID, "spikes_poison_poisondust", output);
 
-	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEM_CONCRETEMIX.get(), 4)
+	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEM_CONCRETEMIX.get(), 4, registries)
 		//
 		.addPattern("SGS")
 		//
@@ -129,7 +130,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(Blastcraft.ID, "concretemix_slag_electro", output);
 
-	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEM_CONCRETEMIX.get(), 4)
+	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEM_CONCRETEMIX.get(), 4, registries)
 		//
 		.addPattern("SGS")
 		//
@@ -147,7 +148,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(Blastcraft.ID, "concretemix_ironnug_noelectro", output);
 
-	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEM_CONCRETEMIX.get(), 10)
+	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEM_CONCRETEMIX.get(), 10, registries)
 		//
 		.addPattern("SGS")
 		//
@@ -165,7 +166,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(Blastcraft.ID, "concretemix_netherite_electro", output);
 
-	ShapelessCraftingRecipeBuilder.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.regular), 1)
+	ShapelessCraftingRecipeBuilder
+		.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.regular), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEM_CONCRETEMIX.get())
 		//
@@ -216,22 +218,23 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 	 * 
 	 */
 
-	addMachines(output);
+	addMachines(output, registries);
 
-	addHardenedBricks(output);
+	addHardenedBricks(output, registries);
 
-	addRawBlastproofWalls(output);
+	addRawBlastproofWalls(output, registries);
 
-	addBlastproofWalls(output);
+	addBlastproofWalls(output, registries);
 
-	addCarbonPlatedWalls(output);
+	addCarbonPlatedWalls(output, registries);
 
-	addConcrete(output);
+	addConcrete(output, registries);
 
 	// GLASS BRICKS
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_WALLINGGLASS.getValue(SubtypeWallingGlass.blastproofwalling), 1)
+		.start(BlastcraftItems.ITEMS_WALLINGGLASS.getValue(SubtypeWallingGlass.blastproofwalling), 1,
+			registries)
 		//
 		.addIngredient(Tags.Items.GLASS_BLOCKS)
 		//
@@ -240,7 +243,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "glass_blastproofwalling", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_WALLINGGLASS.getValue(SubtypeWallingGlass.rawblastproofwalling), 1)
+		.start(BlastcraftItems.ITEMS_WALLINGGLASS.getValue(SubtypeWallingGlass.rawblastproofwalling), 1,
+			registries)
 		//
 		.addIngredient(Tags.Items.GLASS_BLOCKS)
 		//
@@ -249,7 +253,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "glass_rawblastproofwalling", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_WALLINGGLASS.getValue(SubtypeWallingGlass.carbonplatedwalling), 1)
+		.start(BlastcraftItems.ITEMS_WALLINGGLASS.getValue(SubtypeWallingGlass.carbonplatedwalling), 1,
+			registries)
 		//
 		.addIngredient(Tags.Items.GLASS_BLOCKS)
 		//
@@ -258,7 +263,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "glass_carbonplatedwalling", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_WALLINGGLASS.getValue(SubtypeWallingGlass.hardenedbricks), 1)
+		.start(BlastcraftItems.ITEMS_WALLINGGLASS.getValue(SubtypeWallingGlass.hardenedbricks), 1, registries)
 		//
 		.addIngredient(Tags.Items.GLASS_BLOCKS)
 		//
@@ -268,9 +273,9 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 
     }
 
-    private static void addMachines(RecipeOutput output) {
+    private static void addMachines(RecipeOutput output, HolderLookup.Provider registries) {
 
-	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEM_BLASTCOMPRESSOR.get(), 1)
+	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEM_BLASTCOMPRESSOR.get(), 1, registries)
 		//
 		.addPattern("SFS")
 		//
@@ -290,7 +295,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(Blastcraft.ID, "blastcompressor_electro", output);
 
-	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEM_BLASTCOMPRESSOR.get(), 1)
+	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEM_BLASTCOMPRESSOR.get(), 1, registries)
 		//
 		.addPattern("SFS")
 		//
@@ -312,11 +317,12 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 
     }
 
-    private static void addHardenedBricks(RecipeOutput output) {
+    private static void addHardenedBricks(RecipeOutput output, HolderLookup.Provider registries) {
 
 	// BASE BRICKS
 
-	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.base), 6)
+	ShapedCraftingRecipeBuilder
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.base), 6, registries)
 		//
 		.addPattern("OBO")
 		//
@@ -330,7 +336,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(Blastcraft.ID, "base_hardenedbricks_obsidian", output);
 
-	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.base), 6)
+	ShapedCraftingRecipeBuilder
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.base), 6, registries)
 		//
 		.addPattern("CBC")
 		//
@@ -345,7 +352,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "base_hardenedbricks_concrete", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.base_stairs), 6)
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.base_stairs), 6, registries)
 		//
 		.addPattern("B  ")
 		//
@@ -358,14 +365,14 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "base_hardenedbricks_stairs", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.base), 1)
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.base), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.base_stairs))
 		//
 		.complete(Blastcraft.ID, "base_hardenedbricks_stairsreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.base_wall), 6)
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.base_wall), 6, registries)
 		//
 		.addPattern("BBB")
 		//
@@ -376,14 +383,14 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "base_hardenedbricks_wall", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.base), 1)
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.base), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.base_wall))
 		//
 		.complete(Blastcraft.ID, "base_hardenedbricks_wallreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.base_slab), 6)
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.base_slab), 6, registries)
 		//
 		.addPattern("BBB")
 		//
@@ -392,7 +399,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "base_hardenedbricks_slab", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.base), 1)
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.base), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.base_slab))
 		//
@@ -402,7 +409,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 
 	// BIG BRICKS
 
-	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.big), 4)
+	ShapedCraftingRecipeBuilder
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.big), 4, registries)
 		//
 		.addPattern("BB")
 		//
@@ -413,7 +421,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "big_hardenedbricks", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.big_stairs), 6)
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.big_stairs), 6, registries)
 		//
 		.addPattern("B  ")
 		//
@@ -426,14 +434,14 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "big_hardenedbricks_stairs", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.big), 1)
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.big), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.big_stairs))
 		//
 		.complete(Blastcraft.ID, "big_hardenedbricks_stairsreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.big_wall), 6)
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.big_wall), 6, registries)
 		//
 		.addPattern("BBB")
 		//
@@ -444,14 +452,14 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "big_hardenedbricks_wall", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.big), 1)
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.big), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.big_wall))
 		//
 		.complete(Blastcraft.ID, "big_hardenedbricks_wallreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.big_slab), 6)
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.big_slab), 6, registries)
 		//
 		.addPattern("BBB")
 		//
@@ -460,7 +468,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "big_hardenedbricks_slab", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.big), 1)
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.big), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.big_slab))
 		//
@@ -471,7 +479,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 	// SMOOTH
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.smooth_stairs), 6)
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.smooth_stairs), 6,
+			registries)
 		//
 		.addPattern("B  ")
 		//
@@ -484,14 +493,14 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "smooth_hardenedbricks_stairs", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.smooth), 1)
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.smooth), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.smooth_stairs))
 		//
 		.complete(Blastcraft.ID, "smooth_hardenedbricks_stairsreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.smooth_wall), 6)
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.smooth_wall), 6, registries)
 		//
 		.addPattern("BBB")
 		//
@@ -502,14 +511,14 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "smooth_hardenedbricks_wall", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.smooth), 1)
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.smooth), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.smooth_wall))
 		//
 		.complete(Blastcraft.ID, "smooth_hardenedbricks_wallreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.smooth_slab), 6)
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.smooth_slab), 6, registries)
 		//
 		.addPattern("BBB")
 		//
@@ -518,7 +527,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "smooth_hardenedbricks_slab", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.smooth), 1)
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.smooth), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.smooth_slab))
 		//
@@ -529,7 +538,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 	// POLISHED BRICKS
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.polished), 4)
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.polished), 4, registries)
 		//
 		.addPattern("BB")
 		//
@@ -540,7 +549,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "polished_hardenedbricks", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.polished_stairs), 6)
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.polished_stairs), 6,
+			registries)
 		//
 		.addPattern("B  ")
 		//
@@ -553,14 +563,15 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "polished_hardenedbricks_stairs", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.polished), 1)
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.polished), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.polished_stairs))
 		//
 		.complete(Blastcraft.ID, "polished_hardenedbricks_stairsreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.polished_wall), 6)
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.polished_wall), 6,
+			registries)
 		//
 		.addPattern("BBB")
 		//
@@ -571,14 +582,15 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "polished_hardenedbricks_wall", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.polished), 1)
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.polished), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.polished_wall))
 		//
 		.complete(Blastcraft.ID, "polished_hardenedbricks_wallreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.polished_slab), 6)
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.polished_slab), 6,
+			registries)
 		//
 		.addPattern("BBB")
 		//
@@ -587,7 +599,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "polished_hardenedbricks_slab", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.polished), 1)
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.polished), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.polished_slab))
 		//
@@ -598,7 +610,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 	// RESET BRICKS
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.base), 1)
+		.start(BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.base), 1, registries)
 		//
 		.addIngredient(BlastcraftTags.Items.SOLID_HARDENED_BRICKS)
 		//
@@ -606,12 +618,12 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 
     }
 
-    private static void addRawBlastproofWalls(RecipeOutput output) {
+    private static void addRawBlastproofWalls(RecipeOutput output, HolderLookup.Provider registries) {
 
 	// BASE BRICKS
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.base), 3)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.base), 3, registries)
 		//
 		.addPattern("OHO")
 		//
@@ -626,7 +638,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "base_rawblastproofwalling_obsidian", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.base), 3)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.base), 3, registries)
 		//
 		.addPattern("CHC")
 		//
@@ -641,7 +653,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "base_rawblastproofwalling_concrete", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.base_stairs), 6)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.base_stairs), 6,
+			registries)
 		//
 		.addPattern("B  ")
 		//
@@ -654,14 +667,15 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "base_rawblastproofwall_stairs", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.base), 1)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.base), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.base_stairs))
 		//
 		.complete(Blastcraft.ID, "base_rawblastproofwall_stairsreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.base_wall), 6)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.base_wall), 6,
+			registries)
 		//
 		.addPattern("BBB")
 		//
@@ -672,14 +686,15 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "base_rawblastproofwall_wall", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.base), 1)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.base), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.base_wall))
 		//
 		.complete(Blastcraft.ID, "base_rawblastproofwall_wallreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.base_slab), 6)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.base_slab), 6,
+			registries)
 		//
 		.addPattern("BBB")
 		//
@@ -688,7 +703,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "base_rawblastproofwall_slab", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.base), 1)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.base), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.base_slab))
 		//
@@ -699,7 +714,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 	// BIG BRICKS
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.big), 4)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.big), 4, registries)
 		//
 		.addPattern("BB")
 		//
@@ -711,7 +726,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "big_rawblastproofwalling", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.big_stairs), 6)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.big_stairs), 6,
+			registries)
 		//
 		.addPattern("B  ")
 		//
@@ -724,14 +740,15 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "big_rawblastproofwall_stairs", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.big), 1)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.big), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.big_stairs))
 		//
 		.complete(Blastcraft.ID, "big_rawblastproofwall_stairsreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.big_wall), 6)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.big_wall), 6,
+			registries)
 		//
 		.addPattern("BBB")
 		//
@@ -742,14 +759,15 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "big_rawblastproofwall_wall", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.big), 1)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.big), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.big_wall))
 		//
 		.complete(Blastcraft.ID, "big_rawblastproofwall_wallreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.big_slab), 6)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.big_slab), 6,
+			registries)
 		//
 		.addPattern("BBB")
 		//
@@ -758,7 +776,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "big_rawblastproofwall_slab", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.big), 1)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.big), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.big_slab))
 		//
@@ -769,7 +787,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 	// SMOOTH
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.smooth_stairs), 6)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.smooth_stairs), 6,
+			registries)
 		//
 		.addPattern("B  ")
 		//
@@ -782,7 +801,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "smooth_rawblastproofwall_stairs", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.smooth), 1)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.smooth), 1,
+			registries)
 		//
 		.addIngredient(
 			BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.smooth_stairs))
@@ -790,7 +810,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "smooth_rawblastproofwall_stairsreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.smooth_wall), 6)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.smooth_wall), 6,
+			registries)
 		//
 		.addPattern("BBB")
 		//
@@ -801,14 +822,16 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "smooth_rawblastproofwall_wall", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.smooth), 1)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.smooth), 1,
+			registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.smooth_wall))
 		//
 		.complete(Blastcraft.ID, "smooth_rawblastproofwall_wallreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.smooth_slab), 6)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.smooth_slab), 6,
+			registries)
 		//
 		.addPattern("BBB")
 		//
@@ -817,7 +840,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "smooth_rawblastproofwall_slab", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.smooth), 1)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.smooth), 1,
+			registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.smooth_slab))
 		//
@@ -828,7 +852,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 	// POLISHED BRICKS
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.polished), 4)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.polished), 4,
+			registries)
 		//
 		.addPattern("BB")
 		//
@@ -841,7 +866,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "polished_rawblastproofwalling", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.polished_stairs), 6)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.polished_stairs), 6,
+			registries)
 		//
 		.addPattern("B  ")
 		//
@@ -854,7 +880,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "polished_rawblastproofwall_stairs", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.polished), 1)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.polished), 1,
+			registries)
 		//
 		.addIngredient(
 			BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.polished_stairs))
@@ -862,7 +889,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "polished_rawblastproofwall_stairsreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.polished_wall), 6)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.polished_wall), 6,
+			registries)
 		//
 		.addPattern("BBB")
 		//
@@ -873,7 +901,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "polished_rawblastproofwall_wall", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.polished), 1)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.polished), 1,
+			registries)
 		//
 		.addIngredient(
 			BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.polished_wall))
@@ -881,7 +910,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "polished_rawblastproofwall_wallreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.polished_slab), 6)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.polished_slab), 6,
+			registries)
 		//
 		.addPattern("BBB")
 		//
@@ -890,7 +920,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "polished_rawblastproofwall_slab", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.polished), 1)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.polished), 1,
+			registries)
 		//
 		.addIngredient(
 			BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.polished_slab))
@@ -903,7 +934,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 	// RESET BRICKS
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.base), 1)
+		.start(BlastcraftItems.ITEMS_RAW_BLASTPROOFWALL.getValue(SubtypeRawBlastproofWall.base), 1, registries)
 		//
 		.addIngredient(BlastcraftTags.Items.SOLID_RAW_BLASTPROOF_WALLS)
 		//
@@ -911,12 +942,12 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 
     }
 
-    private static void addBlastproofWalls(RecipeOutput output) {
+    private static void addBlastproofWalls(RecipeOutput output, HolderLookup.Provider registries) {
 
 	// BASE BRICKS
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.base_stairs), 6)
+		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.base_stairs), 6, registries)
 		//
 		.addPattern("B  ")
 		//
@@ -929,14 +960,14 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "base_blastproofwall_stairs", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.base), 1)
+		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.base), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.base_stairs))
 		//
 		.complete(Blastcraft.ID, "base_blastproofwall_stairsreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.base_wall), 6)
+		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.base_wall), 6, registries)
 		//
 		.addPattern("BBB")
 		//
@@ -947,14 +978,14 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "base_blastproofwall_wall", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.base), 1)
+		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.base), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.base_wall))
 		//
 		.complete(Blastcraft.ID, "base_blastproofwall_wallreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.base_slab), 6)
+		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.base_slab), 6, registries)
 		//
 		.addPattern("BBB")
 		//
@@ -963,7 +994,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "base_blastproofwall_slab", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.base), 1)
+		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.base), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.base_slab))
 		//
@@ -973,7 +1004,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 
 	// BIG BRICKS
 
-	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.big), 4)
+	ShapedCraftingRecipeBuilder
+		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.big), 4, registries)
 		//
 		.addPattern("BB")
 		//
@@ -984,7 +1016,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "big_blastproofwalling", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.big_stairs), 6)
+		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.big_stairs), 6, registries)
 		//
 		.addPattern("B  ")
 		//
@@ -997,14 +1029,14 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "big_blastproofwall_stairs", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.big), 1)
+		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.big), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.big_stairs))
 		//
 		.complete(Blastcraft.ID, "big_blastproofwall_stairsreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.big_wall), 6)
+		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.big_wall), 6, registries)
 		//
 		.addPattern("BBB")
 		//
@@ -1015,14 +1047,14 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "big_blastproofwall_wall", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.big), 1)
+		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.big), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.big_wall))
 		//
 		.complete(Blastcraft.ID, "big_blastproofwall_wallreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.big_slab), 6)
+		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.big_slab), 6, registries)
 		//
 		.addPattern("BBB")
 		//
@@ -1031,7 +1063,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "big_blastproofwall_slab", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.big), 1)
+		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.big), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.big_slab))
 		//
@@ -1042,7 +1074,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 	// SMOOTH
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.smooth_stairs), 6)
+		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.smooth_stairs), 6,
+			registries)
 		//
 		.addPattern("B  ")
 		//
@@ -1055,14 +1088,14 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "smooth_blastproofwall_stairs", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.smooth), 1)
+		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.smooth), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.smooth_stairs))
 		//
 		.complete(Blastcraft.ID, "smooth_blastproofwall_stairsreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.smooth_wall), 6)
+		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.smooth_wall), 6, registries)
 		//
 		.addPattern("BBB")
 		//
@@ -1073,14 +1106,14 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "smooth_blastproofwall_wall", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.smooth), 1)
+		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.smooth), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.smooth_wall))
 		//
 		.complete(Blastcraft.ID, "smooth_blastproofwall_wallreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.smooth_slab), 6)
+		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.smooth_slab), 6, registries)
 		//
 		.addPattern("BBB")
 		//
@@ -1089,7 +1122,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "smooth_blastproofwall_slab", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.smooth), 1)
+		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.smooth), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.smooth_slab))
 		//
@@ -1100,7 +1133,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 	// POLISHED BRICKS
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.polished), 4)
+		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.polished), 4, registries)
 		//
 		.addPattern("BB")
 		//
@@ -1111,7 +1144,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "polished_blastproofwalling", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.polished_stairs), 6)
+		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.polished_stairs), 6,
+			registries)
 		//
 		.addPattern("B  ")
 		//
@@ -1124,14 +1158,15 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "polished_blastproofwall_stairs", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.polished), 1)
+		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.polished), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.polished_stairs))
 		//
 		.complete(Blastcraft.ID, "polished_blastproofwall_stairsreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.polished_wall), 6)
+		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.polished_wall), 6,
+			registries)
 		//
 		.addPattern("BBB")
 		//
@@ -1142,14 +1177,15 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "polished_blastproofwall_wall", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.polished), 1)
+		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.polished), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.polished_wall))
 		//
 		.complete(Blastcraft.ID, "polished_blastproofwall_wallreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.polished_slab), 6)
+		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.polished_slab), 6,
+			registries)
 		//
 		.addPattern("BBB")
 		//
@@ -1158,7 +1194,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "polished_blastproofwall_slab", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.polished), 1)
+		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.polished), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.polished_slab))
 		//
@@ -1169,7 +1205,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 	// RESET BRICKS
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.base), 1)
+		.start(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.base), 1, registries)
 		//
 		.addIngredient(BlastcraftTags.Items.SOLID_BLASTPROOF_WALLS)
 		//
@@ -1177,12 +1213,12 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 
     }
 
-    private static void addCarbonPlatedWalls(RecipeOutput output) {
+    private static void addCarbonPlatedWalls(RecipeOutput output, HolderLookup.Provider registries) {
 
 	// BASE BRICKS
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.base), 3)
+		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.base), 3, registries)
 		//
 		.addPattern("CWC")
 		//
@@ -1197,7 +1233,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "base_carbonplatedwalling", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.base_stairs), 6)
+		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.base_stairs), 6,
+			registries)
 		//
 		.addPattern("B  ")
 		//
@@ -1210,14 +1247,15 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "base_carbonplatedwall_stairs", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.base), 1)
+		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.base), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.base_stairs))
 		//
 		.complete(Blastcraft.ID, "base_carbonplatedwall_stairsreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.base_wall), 6)
+		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.base_wall), 6,
+			registries)
 		//
 		.addPattern("BBB")
 		//
@@ -1228,14 +1266,15 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "base_carbonplatedwall_wall", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.base), 1)
+		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.base), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.base_wall))
 		//
 		.complete(Blastcraft.ID, "base_carbonplatedwall_wallreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.base_slab), 6)
+		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.base_slab), 6,
+			registries)
 		//
 		.addPattern("BBB")
 		//
@@ -1244,7 +1283,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "base_carbonplatedwall_slab", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.base), 1)
+		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.base), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.base_slab))
 		//
@@ -1255,7 +1294,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 	// BIG BRICKS
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.big), 4)
+		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.big), 4, registries)
 		//
 		.addPattern("BB")
 		//
@@ -1267,7 +1306,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "big_carbonplatedwalling", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.big_stairs), 6)
+		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.big_stairs), 6,
+			registries)
 		//
 		.addPattern("B  ")
 		//
@@ -1280,14 +1320,14 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "big_carbonplatedwall_stairs", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.big), 1)
+		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.big), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.big_stairs))
 		//
 		.complete(Blastcraft.ID, "big_carbonplatedwall_stairsreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.big_wall), 6)
+		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.big_wall), 6, registries)
 		//
 		.addPattern("BBB")
 		//
@@ -1298,14 +1338,14 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "big_carbonplatedwall_wall", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.big), 1)
+		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.big), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.big_wall))
 		//
 		.complete(Blastcraft.ID, "big_carbonplatedwall_wallreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.big_slab), 6)
+		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.big_slab), 6, registries)
 		//
 		.addPattern("BBB")
 		//
@@ -1314,7 +1354,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "big_carbonplatedwall_slab", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.big), 1)
+		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.big), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.big_slab))
 		//
@@ -1325,7 +1365,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 	// SMOOTH
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.smooth_stairs), 6)
+		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.smooth_stairs), 6,
+			registries)
 		//
 		.addPattern("B  ")
 		//
@@ -1338,14 +1379,15 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "smooth_carbonplatedwall_stairs", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.smooth), 1)
+		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.smooth), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.smooth_stairs))
 		//
 		.complete(Blastcraft.ID, "smooth_carbonplatedwall_stairsreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.smooth_wall), 6)
+		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.smooth_wall), 6,
+			registries)
 		//
 		.addPattern("BBB")
 		//
@@ -1356,14 +1398,15 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "smooth_carbonplatedwall_wall", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.smooth), 1)
+		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.smooth), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.smooth_wall))
 		//
 		.complete(Blastcraft.ID, "smooth_carbonplatedwall_wallreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.smooth_slab), 6)
+		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.smooth_slab), 6,
+			registries)
 		//
 		.addPattern("BBB")
 		//
@@ -1372,7 +1415,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "smooth_carbonplatedwall_slab", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.smooth), 1)
+		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.smooth), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.smooth_slab))
 		//
@@ -1383,7 +1426,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 	// POLISHED BRICKS
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.polished), 4)
+		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.polished), 4, registries)
 		//
 		.addPattern("BB")
 		//
@@ -1395,7 +1438,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "polished_carbonplatedwalling", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.polished_stairs), 6)
+		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.polished_stairs), 6,
+			registries)
 		//
 		.addPattern("B  ")
 		//
@@ -1408,14 +1452,15 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "polished_carbonplatedwall_stairs", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.polished), 1)
+		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.polished), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.polished_stairs))
 		//
 		.complete(Blastcraft.ID, "polished_carbonplatedwall_stairsreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.polished_wall), 6)
+		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.polished_wall), 6,
+			registries)
 		//
 		.addPattern("BBB")
 		//
@@ -1426,14 +1471,15 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "polished_carbonplatedwall_wall", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.polished), 1)
+		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.polished), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.polished_wall))
 		//
 		.complete(Blastcraft.ID, "polished_carbonplatedwall_wallreset", output);
 
 	ShapedCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.polished_slab), 6)
+		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.polished_slab), 6,
+			registries)
 		//
 		.addPattern("BBB")
 		//
@@ -1442,7 +1488,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "polished_carbonplatedwall_slab", output);
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.polished), 1)
+		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.polished), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.polished_slab))
 		//
@@ -1453,18 +1499,19 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 	// RESET BRICKS
 
 	ShapelessCraftingRecipeBuilder
-		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.base), 1)
+		.start(BlastcraftItems.ITEMS_CARBONPLATEDWALL.getValue(SubtypeCarbonPlatedWall.base), 1, registries)
 		//
 		.addIngredient(BlastcraftTags.Items.SOLID_CARBON_PLATED_WALLS)
 		//
 		.complete(Blastcraft.ID, "reset_carbonplatedwalling", output);
     }
 
-    private static void addConcrete(RecipeOutput output) {
+    private static void addConcrete(RecipeOutput output, HolderLookup.Provider registries) {
 
 	// REGULAR
 
-	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.regular_stairs), 6)
+	ShapedCraftingRecipeBuilder
+		.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.regular_stairs), 6, registries)
 		//
 		.addPattern("B  ")
 		//
@@ -1476,13 +1523,15 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(Blastcraft.ID, "regular_concrete_stairs", output);
 
-	ShapelessCraftingRecipeBuilder.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.regular), 1)
+	ShapelessCraftingRecipeBuilder
+		.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.regular), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.regular_stairs))
 		//
 		.complete(Blastcraft.ID, "regular_concrete_stairsreset", output);
 
-	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.regular_wall), 6)
+	ShapedCraftingRecipeBuilder
+		.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.regular_wall), 6, registries)
 		//
 		.addPattern("BBB")
 		//
@@ -1492,13 +1541,15 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(Blastcraft.ID, "regular_concrete_wall", output);
 
-	ShapelessCraftingRecipeBuilder.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.regular), 1)
+	ShapelessCraftingRecipeBuilder
+		.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.regular), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.regular_wall))
 		//
 		.complete(Blastcraft.ID, "regular_concrete_wallreset", output);
 
-	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.regular_slab), 6)
+	ShapedCraftingRecipeBuilder
+		.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.regular_slab), 6, registries)
 		//
 		.addPattern("BBB")
 		//
@@ -1506,7 +1557,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(Blastcraft.ID, "regular_concrete_slab", output);
 
-	ShapelessCraftingRecipeBuilder.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.regular), 1)
+	ShapelessCraftingRecipeBuilder
+		.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.regular), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.regular_slab))
 		//
@@ -1516,7 +1568,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 
 	// BRICKS
 
-	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.bricks), 4)
+	ShapedCraftingRecipeBuilder
+		.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.bricks), 4, registries)
 		//
 		.addPattern("CC")
 		//
@@ -1526,7 +1579,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(Blastcraft.ID, "bricks_concrete", output);
 
-	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.bricks_stairs), 6)
+	ShapedCraftingRecipeBuilder
+		.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.bricks_stairs), 6, registries)
 		//
 		.addPattern("B  ")
 		//
@@ -1538,13 +1592,15 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(Blastcraft.ID, "bricks_concrete_stairs", output);
 
-	ShapelessCraftingRecipeBuilder.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.bricks), 1)
+	ShapelessCraftingRecipeBuilder
+		.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.bricks), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.bricks_stairs))
 		//
 		.complete(Blastcraft.ID, "bricks_concrete_stairsreset", output);
 
-	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.bricks_wall), 6)
+	ShapedCraftingRecipeBuilder
+		.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.bricks_wall), 6, registries)
 		//
 		.addPattern("BBB")
 		//
@@ -1554,13 +1610,15 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(Blastcraft.ID, "bricks_concrete_wall", output);
 
-	ShapelessCraftingRecipeBuilder.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.bricks), 1)
+	ShapelessCraftingRecipeBuilder
+		.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.bricks), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.bricks_wall))
 		//
 		.complete(Blastcraft.ID, "bricks_concrete_wallreset", output);
 
-	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.bricks_slab), 6)
+	ShapedCraftingRecipeBuilder
+		.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.bricks_slab), 6, registries)
 		//
 		.addPattern("BBB")
 		//
@@ -1568,7 +1626,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(Blastcraft.ID, "bricks_concrete_slab", output);
 
-	ShapelessCraftingRecipeBuilder.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.bricks), 1)
+	ShapelessCraftingRecipeBuilder
+		.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.bricks), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.bricks_slab))
 		//
@@ -1578,7 +1637,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 
 	// TILE
 
-	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.tile), 4)
+	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.tile), 4, registries)
 		//
 		.addPattern("CC")
 		//
@@ -1588,7 +1647,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(Blastcraft.ID, "tile_concrete", output);
 
-	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.tile_stairs), 6)
+	ShapedCraftingRecipeBuilder
+		.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.tile_stairs), 6, registries)
 		//
 		.addPattern("B  ")
 		//
@@ -1600,13 +1660,15 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(Blastcraft.ID, "tile_concrete_stairs", output);
 
-	ShapelessCraftingRecipeBuilder.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.tile), 1)
+	ShapelessCraftingRecipeBuilder
+		.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.tile), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.tile_stairs))
 		//
 		.complete(Blastcraft.ID, "tile_concrete_stairsreset", output);
 
-	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.tile_wall), 6)
+	ShapedCraftingRecipeBuilder
+		.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.tile_wall), 6, registries)
 		//
 		.addPattern("BBB")
 		//
@@ -1616,13 +1678,15 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(Blastcraft.ID, "tile_concrete_wall", output);
 
-	ShapelessCraftingRecipeBuilder.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.tile), 1)
+	ShapelessCraftingRecipeBuilder
+		.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.tile), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.tile_wall))
 		//
 		.complete(Blastcraft.ID, "tile_concrete_wallreset", output);
 
-	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.tile_slab), 6)
+	ShapedCraftingRecipeBuilder
+		.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.tile_slab), 6, registries)
 		//
 		.addPattern("BBB")
 		//
@@ -1630,7 +1694,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.complete(Blastcraft.ID, "tile_concrete_slab", output);
 
-	ShapelessCraftingRecipeBuilder.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.tile), 1)
+	ShapelessCraftingRecipeBuilder
+		.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.tile), 1, registries)
 		//
 		.addIngredient(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.tile_slab))
 		//
@@ -1640,7 +1705,8 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 
 	// RESET
 
-	ShapelessCraftingRecipeBuilder.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.regular), 1)
+	ShapelessCraftingRecipeBuilder
+		.start(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.regular), 1, registries)
 		//
 		.addIngredient(BlastcraftTags.Items.SOLID_CONCRETES)
 		//

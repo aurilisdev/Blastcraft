@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "tag": "c:hardened_blocks/smooth_solid_carbon_plated_walls"
-  },
+  "ingredient": "#c:hardened_blocks/smooth_solid_carbon_plated_walls",
   "result": {
     "count": 1,
     "id": "blastcraft:carbonplatedwallpolished_stairs"

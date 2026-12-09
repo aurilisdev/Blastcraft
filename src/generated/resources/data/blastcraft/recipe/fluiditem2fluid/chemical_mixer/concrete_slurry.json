@@ -10,9 +10,7 @@
   "iteminputs": [
     {
       "count": 1,
-      "ingredient": {
-        "item": "blastcraft:concretemix"
-      }
+      "ingredient": "blastcraft:concretemix"
     }
   ],
   "output": {

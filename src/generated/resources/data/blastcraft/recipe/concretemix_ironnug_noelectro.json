@@ -11,15 +11,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "G": {
-      "tag": "c:gravels"
-    },
-    "M": {
-      "tag": "c:nuggets/iron"
-    },
-    "S": {
-      "tag": "minecraft:sand"
-    }
+    "G": "#c:gravels",
+    "M": "#c:nuggets/iron",
+    "S": "#minecraft:sand"
   },
   "pattern": [
     "SGS",

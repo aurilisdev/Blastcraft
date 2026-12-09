@@ -9,6 +9,7 @@ import blastcraft.prefab.utils.BlastcraftTextUtils;
 import blastcraft.registers.BlastcraftItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.world.item.ItemStack;
 import voltaic.client.guidebook.ScreenGuidebook;
 import voltaic.client.guidebook.utils.components.Chapter;
 import voltaic.client.guidebook.utils.components.Module;
@@ -38,8 +39,9 @@ public class ChapterBlocks extends Chapter {
     public void addData() {
 
 	// Camoflage
-	pageData.add(new TextWrapperObject(
-		BlastcraftItems.ITEM_CAMOFLAGE.get().getDescription().copy().withStyle(ChatFormatting.BOLD))
+	// 1.21.4: Item.getDescription() is gone; getName(ItemStack) replaces it.
+	pageData.add(new TextWrapperObject(BlastcraftItems.ITEM_CAMOFLAGE.get()
+		.getName(new ItemStack(BlastcraftItems.ITEM_CAMOFLAGE.get())).copy().withStyle(ChatFormatting.BOLD))
 		.setCentered().setSeparateStart());
 	pageData.add(new ItemWrapperObject(7 + ScreenGuidebook.TEXT_WIDTH / 2 - 16, 10, 32, 32, 32, 2.0F,
 		BlastcraftItems.ITEM_CAMOFLAGE.get()));

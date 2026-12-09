@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "tag": "c:hardened_blocks/solid_blastproof_walls"
-  },
+  "ingredient": "#c:hardened_blocks/solid_blastproof_walls",
   "result": {
     "count": 1,
     "id": "blastcraft:blastproofwallbig_stairs"

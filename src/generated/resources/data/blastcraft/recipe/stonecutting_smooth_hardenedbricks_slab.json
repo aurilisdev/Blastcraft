@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "tag": "c:hardened_blocks/smooth_solid_hardened_bricks"
-  },
+  "ingredient": "#c:hardened_blocks/smooth_solid_hardened_bricks",
   "result": {
     "count": 2,
     "id": "blastcraft:hardenedbrickssmooth_slab"

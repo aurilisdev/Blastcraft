@@ -3,13 +3,19 @@ package blastcraft.datagen.client;
 import blastcraft.Blastcraft;
 import blastcraft.registers.BlastcraftItems;
 import net.minecraft.data.PackOutput;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import voltaic.datagen.utils.client.BaseItemModelsProvider;
 
 public class BlastcraftItemModelsProvider extends BaseItemModelsProvider {
 
-    public BlastcraftItemModelsProvider(PackOutput output, ExistingFileHelper existingFileHelper) {
-	super(output, existingFileHelper, Blastcraft.ID);
+    // 1.21.4: the ExistingFileHelper parameter is gone along with the helper, and
+    // BaseModelProvider declares getName() abstract.
+    public BlastcraftItemModelsProvider(PackOutput output) {
+	super(output, Blastcraft.ID);
+    }
+
+    @Override
+    public String getName() {
+	return "Item Models: " + modID;
     }
 
     @Override

@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "blastcraft:concreteregular_wall"
-    }
+    "blastcraft:concreteregular_wall"
   ],
   "result": {
     "count": 1,

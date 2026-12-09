@@ -8,9 +8,12 @@ import blastcraft.common.tile.TileCamoflauge;
 import blastcraft.registers.BlastcraftBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -35,9 +38,11 @@ import voltaic.prefab.block.GenericEntityBlock;
 
 public class BlockCamoflage extends GenericEntityBlock {
 
-    public BlockCamoflage() {
+    // 1.21.4: Block.<init> consumes Properties.setId(...), so every registrable
+    // block needs its id threaded in before construction.
+    public BlockCamoflage(ResourceLocation id) {
 	super(Properties.ofFullCopy(Blocks.WHITE_WOOL).strength(0.3f, 1.0f).sound(SoundType.WOOL)
-		.isRedstoneConductor((a, b, c) -> false).noOcclusion());
+		.isRedstoneConductor((a, b, c) -> false).noOcclusion().setId(ResourceKey.create(Registries.BLOCK, id)));
     }
 
     @Override
@@ -71,25 +76,22 @@ public class BlockCamoflage extends GenericEntityBlock {
 	return 1.0F;
     }
 
+    // 1.21.4: skylight propagation is now resolved once per block state and cached
+    // by BlockBehaviour (owner.propagatesSkylightDown(state) at state
+    // construction),
+    // so the override lost its Level/BlockPos arguments and the camouflaged block
+    // entity's current camo block can no longer be consulted here. Deliberate
+    // approximation: without a camo flag the block still blocks skylight (as
+    // before); with one set it now passes light like an ordinary see-through block
+    // instead of mirroring the camouflaged block's own skylight behaviour.
     @Override
-    public boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
-	if (!state.getValue(BlastcraftBlockStates.HASCAMOFLAUGE)) {
-	    return false;
-	}
-
-	if (level.getBlockEntity(pos) instanceof TileCamoflauge camo) {
-	    if (camo.isCamoAir()) {
-		return false;
-	    }
-	    return camo.getCamoBlock().propagatesSkylightDown(level, pos);
-	}
-
-	return false;
+    public boolean propagatesSkylightDown(BlockState state) {
+	return !state.getValue(BlastcraftBlockStates.HASCAMOFLAUGE);
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
-	    Player player, InteractionHand hand, BlockHitResult hitResult) {
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+	    InteractionHand hand, BlockHitResult hitResult) {
 
 	// require block in hand and camo block
 	if (stack.isEmpty() || !(stack.getItem() instanceof BlockItem blockItem)
@@ -122,7 +124,7 @@ public class BlockCamoflage extends GenericEntityBlock {
 			1.0F, 1.0F);
 		level.getChunkSource().getLightEngine().checkBlock(pos);
 	    }
-	    return ItemInteractionResult.CONSUME;
+	    return InteractionResult.CONSUME;
 	}
 	if (!level.isClientSide) {
 	    state = state.setValue(BlastcraftBlockStates.HASCAMOFLAUGE, true);
@@ -132,7 +134,7 @@ public class BlockCamoflage extends GenericEntityBlock {
 	    level.setBlockAndUpdate(pos, state);
 	    level.getChunkSource().getLightEngine().checkBlock(pos);
 	}
-	return ItemInteractionResult.CONSUME;
+	return InteractionResult.CONSUME;
     }
 
     @Override

@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "minecraft:bricks"
-    },
-    "O": {
-      "tag": "c:obsidians"
-    }
+    "B": "minecraft:bricks",
+    "O": "#c:obsidians"
   },
   "pattern": [
     "OBO",

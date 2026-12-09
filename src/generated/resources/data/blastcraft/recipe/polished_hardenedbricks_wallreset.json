@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "blastcraft:hardenedbrickspolished_wall"
-    }
+    "blastcraft:hardenedbrickspolished_wall"
   ],
   "result": {
     "count": 1,

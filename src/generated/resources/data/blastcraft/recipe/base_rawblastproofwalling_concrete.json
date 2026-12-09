@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "tag": "c:hardened_blocks/solid_concretes"
-    },
-    "H": {
-      "tag": "c:hardened_blocks/solid_hardened_bricks"
-    }
+    "C": "#c:hardened_blocks/solid_concretes",
+    "H": "#c:hardened_blocks/solid_hardened_bricks"
   },
   "pattern": [
     "CHC",

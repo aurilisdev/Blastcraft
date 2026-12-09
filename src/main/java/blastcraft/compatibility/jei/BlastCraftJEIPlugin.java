@@ -21,7 +21,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -46,11 +45,15 @@ public class BlastCraftJEIPlugin implements IModPlugin {
     public void registerRecipes(IRecipeRegistration registration) {
 	Minecraft mc = Minecraft.getInstance();
 	ClientLevel world = Objects.requireNonNull(mc.level);
-	RecipeManager recipeManager = world.getRecipeManager();
 
-	// Blast Compressor
-	List<BlastCompressorRecipe> blastCompressorRecipes = recipeManager
-		.getAllRecipesFor(BlastcraftRecipies.BLAST_COMPRESSOR_TYPE.get()).stream().map(RecipeHolder::value)
+	// 1.21.4: ClientLevel.recipeAccess() returns a ClientRecipeContainer, not a
+	// RecipeManager,
+	// and getAllRecipesFor(Type) is no longer callable with the vanilla manager
+	// either.
+	// Enumerate through the type-tagged view; on the client that map is filled by
+	// ClientRecipeMapCache (§10a recipe sync).
+	List<BlastCompressorRecipe> blastCompressorRecipes = blastcraft.prefab.utils.RecipeUtils
+		.getAllRecipes(world, BlastcraftRecipies.BLAST_COMPRESSOR_TYPE.get()).stream().map(RecipeHolder::value)
 		.toList();
 	registration.addRecipes(BlastCompressorRecipeCategory.RECIPE_TYPE, blastCompressorRecipes);
 

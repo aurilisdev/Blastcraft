@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "blastcraft:concretetile_wall"
-    }
+    "blastcraft:concretetile_wall"
   ],
   "result": {
     "count": 1,

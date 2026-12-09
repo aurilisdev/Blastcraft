@@ -3,13 +3,13 @@ package blastcraft.datagen.client;
 import blastcraft.Blastcraft;
 import blastcraft.registers.BlastcraftSounds;
 import net.minecraft.data.PackOutput;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import voltaic.datagen.utils.client.BaseSoundProvider;
 
 public class BlastcraftSoundProvider extends BaseSoundProvider {
 
-    public BlastcraftSoundProvider(PackOutput output, ExistingFileHelper helper) {
-	super(output, helper, Blastcraft.ID);
+    // 1.21.4: the ExistingFileHelper parameter is gone along with the helper.
+    public BlastcraftSoundProvider(PackOutput output) {
+	super(output, Blastcraft.ID);
     }
 
     @Override

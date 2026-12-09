@@ -4,9 +4,7 @@
   "cookingtime": 200,
   "experience": 0.1,
   "group": "blastcraft",
-  "ingredient": {
-    "item": "blastcraft:blastproofwallbase"
-  },
+  "ingredient": "blastcraft:blastproofwallbase",
   "result": {
     "count": 1,
     "id": "blastcraft:blastproofwallsmooth"

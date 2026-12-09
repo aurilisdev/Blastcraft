@@ -4,9 +4,7 @@
   "cookingtime": 100,
   "experience": 0.1,
   "group": "blastcraft",
-  "ingredient": {
-    "item": "blastcraft:hardenedbricksbase"
-  },
+  "ingredient": "blastcraft:hardenedbricksbase",
   "result": {
     "count": 1,
     "id": "blastcraft:hardenedbrickssmooth"

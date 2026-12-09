@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "blastcraft:hardenedbricksbase_wall"
-    }
+    "blastcraft:hardenedbricksbase_wall"
   ],
   "result": {
     "count": 1,

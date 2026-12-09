@@ -13,47 +13,53 @@ import blastcraft.datagen.server.BlastcraftLootTablesProvider;
 import blastcraft.datagen.server.recipe.BlastcraftRecipeProvider;
 import blastcraft.datagen.server.tags.BlastcraftTagsProvider;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import voltaic.datagen.utils.client.BaseLangKeyProvider;
 
-@EventBusSubscriber(modid = Blastcraft.ID)
+/**
+ * MC 1.21.4 split datagen into GatherDataEvent.Client / GatherDataEvent.Server
+ * and replaced the Gradle "data" run with clientData / serverData. Split
+ * generation is supported but discouraged (two runs, two output folders), so
+ * Blastcraft - like Voltaic, Electrodynamics, Nuclear Science, Modular
+ * Forcefields, Ballistix and Assembly Line - generates BOTH client assets and
+ * server data from one clientData run via GatherDataEvent.Client.
+ *
+ * Consequences of the split applied here: - event.includeClient() /
+ * event.includeServer() were removed; the run type alone decides what runs, so
+ * the two if-blocks collapsed into one. - event.getExistingFileHelper() was
+ * removed together with net.neoforged.neoforge.common.data.ExistingFileHelper;
+ * no helper is threaded in. - addProvider no longer takes a leading boolean
+ * "enabled" flag, and it hangs off the event rather than the DataGenerator. -
+ * the listener is registered on the client dist only, since it hangs off
+ * GatherDataEvent.Client.
+ */
+@EventBusSubscriber(modid = Blastcraft.ID, value = Dist.CLIENT)
 public class DataGenerators {
 
     @SubscribeEvent
-    public static void gatherData(GatherDataEvent event) {
+    public static void gatherData(GatherDataEvent.Client event) {
 
-	DataGenerator generator = event.getGenerator();
-
-	PackOutput output = generator.getPackOutput();
-
-	ExistingFileHelper helper = event.getExistingFileHelper();
+	PackOutput output = event.getGenerator().getPackOutput();
 
 	CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
 
-	if (event.includeServer()) {
+	event.addProvider(new LootTableProvider(output, Collections.emptySet(), List.of(
+		new LootTableProvider.SubProviderEntry(BlastcraftLootTablesProvider::new, LootContextParamSets.BLOCK)),
+		lookupProvider));
+	BlastcraftTagsProvider.addTagProviders(event, output, lookupProvider);
+	event.addProvider(new BlastcraftRecipeProvider(output, lookupProvider));
 
-	    generator.addProvider(true,
-		    new LootTableProvider(output, Collections.emptySet(),
-			    List.of(new LootTableProvider.SubProviderEntry(BlastcraftLootTablesProvider::new,
-				    LootContextParamSets.BLOCK)),
-			    lookupProvider));
-	    generator.addProvider(true, new BlastcraftRecipeProvider(output, lookupProvider));
-	    BlastcraftTagsProvider.addTagProviders(generator, output, lookupProvider, helper);
+	event.addProvider(new BlastcraftBlockStateProvider(output));
+	event.addProvider(new BlastcraftItemModelsProvider(output));
+	event.addProvider(new BlastcraftLangKeyProvider(output, BaseLangKeyProvider.Locale.EN_US));
+	event.addProvider(new BlastcraftSoundProvider(output));
 
-	}
-	if (event.includeClient()) {
-	    generator.addProvider(true, new BlastcraftBlockStateProvider(output, helper));
-	    generator.addProvider(true, new BlastcraftItemModelsProvider(output, helper));
-	    generator.addProvider(true, new BlastcraftLangKeyProvider(output, BaseLangKeyProvider.Locale.EN_US));
-	    generator.addProvider(true, new BlastcraftSoundProvider(output, helper));
-	}
     }
 
 }

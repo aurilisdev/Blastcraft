@@ -8,15 +8,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "G": {
-      "tag": "c:gravels"
-    },
-    "M": {
-      "tag": "c:slag"
-    },
-    "S": {
-      "tag": "minecraft:sand"
-    }
+    "G": "#c:gravels",
+    "M": "#c:slag",
+    "S": "#minecraft:sand"
   },
   "pattern": [
     "SGS",

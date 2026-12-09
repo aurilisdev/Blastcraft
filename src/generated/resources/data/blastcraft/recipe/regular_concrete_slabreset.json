@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "blastcraft:concreteregular_slab"
-    },
-    {
-      "item": "blastcraft:concreteregular_slab"
-    }
+    "blastcraft:concreteregular_slab",
+    "blastcraft:concreteregular_slab"
   ],
   "result": {
     "count": 1,

@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "blastcraft:blastproofwallbig"
-    }
+    "B": "blastcraft:blastproofwallbig"
   },
   "pattern": [
     "BBB"

@@ -8,15 +8,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "G": {
-      "tag": "c:gravels"
-    },
-    "M": {
-      "tag": "c:dusts/netherite"
-    },
-    "S": {
-      "tag": "minecraft:sand"
-    }
+    "G": "#c:gravels",
+    "M": "#c:dusts/netherite",
+    "S": "#minecraft:sand"
   },
   "pattern": [
     "SGS",

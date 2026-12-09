@@ -11,12 +11,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "blastcraft:concretemix"
-    },
-    {
-      "tag": "c:buckets/water"
-    }
+    "blastcraft:concretemix",
+    "#c:buckets/water"
   ],
   "result": {
     "count": 1,

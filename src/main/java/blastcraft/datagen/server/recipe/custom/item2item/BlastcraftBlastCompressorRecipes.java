@@ -5,6 +5,7 @@ import blastcraft.common.block.subtype.SubtypeBlastproofWall;
 import blastcraft.common.recipe.categories.item2item.specificmachines.BlastCompressorRecipe;
 import blastcraft.common.tag.BlastcraftTags;
 import blastcraft.registers.BlastcraftItems;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -29,10 +30,10 @@ public class BlastcraftBlastCompressorRecipes extends AbstractRecipeGenerator {
     }
 
     @Override
-    public void addRecipes(RecipeOutput output) {
+    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
 
 	newRecipe(new ItemStack(BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.base)), 0.1F, 220,
-		100, "blastproofwalling", modID)
+		100, "blastproofwalling", modID, registries)
 		//
 		.addItemTagInput(BlastcraftTags.Items.SOLID_RAW_BLASTPROOF_WALLS, 1)
 		//
@@ -43,9 +44,9 @@ public class BlastcraftBlastCompressorRecipes extends AbstractRecipeGenerator {
     }
 
     public Item2ItemBuilder<BlastCompressorRecipe> newRecipe(ItemStack stack, float xp, int ticks, double usagePerTick,
-	    String name, String group) {
+	    String name, String group, HolderLookup.Provider registries) {
 	return new Item2ItemBuilder<>(BlastCompressorRecipe::new, stack, BaseRecipeBuilder.RecipeCategory.ITEM_2_ITEM,
-		modID, "blast_compressor/" + name, group, xp, ticks, usagePerTick);
+		modID, "blast_compressor/" + name, group, xp, ticks, usagePerTick, registries);
     }
 
 }

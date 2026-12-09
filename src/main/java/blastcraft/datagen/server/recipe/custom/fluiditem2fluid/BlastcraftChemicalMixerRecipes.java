@@ -4,6 +4,7 @@ import blastcraft.Blastcraft;
 import blastcraft.registers.BlastcraftFluids;
 import blastcraft.registers.BlastcraftItems;
 import electrodynamics.datagen.server.recipe.types.custom.fluiditem2fluid.ElectrodynamicsChemicalMixerRecipes;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.ItemStack;
@@ -16,10 +17,10 @@ public class BlastcraftChemicalMixerRecipes extends ElectrodynamicsChemicalMixer
     }
 
     @Override
-    public void addRecipes(RecipeOutput output) {
+    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
 
 	newRecipe(new FluidStack(BlastcraftFluids.FLUID_CONCRETE.get(), 5000), 0, CHEMICALMIXER_REQUIRED_TICKS,
-		CHEMICALMIXER_USAGE_PER_TICK, "concrete_slurry", modID)
+		CHEMICALMIXER_USAGE_PER_TICK, "concrete_slurry", modID, registries)
 		//
 		.addFluidTagInput(FluidTags.WATER, 1000)
 		//

@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "blastcraft:carbonplatedwallbase_stairs"
-    }
+    "blastcraft:carbonplatedwallbase_stairs"
   ],
   "result": {
     "count": 1,

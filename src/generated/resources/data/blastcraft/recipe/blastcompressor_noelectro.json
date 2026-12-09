@@ -11,18 +11,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "tag": "c:ingots/gold"
-    },
-    "F": {
-      "item": "minecraft:furnace"
-    },
-    "P": {
-      "item": "minecraft:piston"
-    },
-    "S": {
-      "tag": "c:ingots/iron"
-    }
+    "C": "#c:ingots/gold",
+    "F": "minecraft:furnace",
+    "P": "minecraft:piston",
+    "S": "#c:ingots/iron"
   },
   "pattern": [
     "SFS",

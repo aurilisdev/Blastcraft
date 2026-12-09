@@ -11,12 +11,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "blastcraft:spike"
-    },
-    {
-      "item": "minecraft:spider_eye"
-    }
+    "blastcraft:spike",
+    "minecraft:spider_eye"
   ],
   "result": {
     "count": 1,

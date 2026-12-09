@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "blastcraft:rawblastproofwallbase_stairs"
-    }
+    "blastcraft:rawblastproofwallbase_stairs"
   ],
   "result": {
     "count": 1,
