@@ -7,7 +7,7 @@ import blastcraft.registers.BlastcraftBlocks;
 import mezz.jei.api.gui.drawable.IDrawableAnimated.StartDirection;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-import mezz.jei.api.recipe.RecipeType;
+import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.world.item.ItemStack;
 import voltaic.compatibility.jei.VoltaicJEIPlugin;
 import voltaic.compatibility.jei.recipecategories.item2item.Item2ItemRecipeCategory;
@@ -44,7 +44,7 @@ public class BlastCompressorRecipeCategory extends Item2ItemRecipeCategory<Blast
 
     public static ItemStack INPUT_MACHINE = new ItemStack(BlastcraftBlocks.BLOCK_BLASTCOMPRESSOR.get());
 
-    public static final RecipeType<BlastCompressorRecipe> RECIPE_TYPE = RecipeType.create(Blastcraft.ID,
+    public static final IRecipeType<BlastCompressorRecipe> RECIPE_TYPE = IRecipeType.create(Blastcraft.ID,
 	    BlastCompressorRecipe.RECIPE_GROUP, BlastCompressorRecipe.class);
 
     public BlastCompressorRecipeCategory(IGuiHelper guiHelper) {

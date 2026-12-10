@@ -37,8 +37,8 @@ public class BlastCraftJEIPlugin implements IModPlugin {
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-	registration.addRecipeCatalyst(BlastCompressorRecipeCategory.INPUT_MACHINE,
-		BlastCompressorRecipeCategory.RECIPE_TYPE);
+	registration.addCraftingStation(BlastCompressorRecipeCategory.RECIPE_TYPE,
+		BlastCompressorRecipeCategory.INPUT_MACHINE);
     }
 
     @Override

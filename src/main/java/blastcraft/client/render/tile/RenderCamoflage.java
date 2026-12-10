@@ -6,19 +6,20 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import blastcraft.common.tile.TileCamoflauge;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.block.model.BlockModelPart;
+import net.minecraft.client.renderer.block.model.BlockStateModel;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.data.ModelData;
+import net.minecraft.world.phys.Vec3;
 import voltaic.client.render.AbstractTileRenderer;
 
 public class RenderCamoflage extends AbstractTileRenderer<TileCamoflauge> {
@@ -29,7 +30,7 @@ public class RenderCamoflage extends AbstractTileRenderer<TileCamoflauge> {
 
     @Override
     public void render(TileCamoflauge tile, float partialTicks, PoseStack matrixStackIn, MultiBufferSource bufferIn,
-	    int combinedLightIn, int combinedOverlayIn) {
+	    int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 
 	if (tile.isCamoAir()) {
 	    return;
@@ -64,20 +65,29 @@ public class RenderCamoflage extends AbstractTileRenderer<TileCamoflauge> {
 
     private void renderFace(TileCamoflauge tile, Level level, BlockState state, @Nullable Direction dir,
 	    PoseStack stack, MultiBufferSource buffer, int light, int overlay) {
-	BakedModel model = minecraft().getBlockRenderer().getBlockModel(state);
-	RandomSource random = RandomSource.create(42);
-	for (RenderType type : model.getRenderTypes(state, random, ModelData.EMPTY)) {
-	    VertexConsumer consumer = buffer.getBuffer(type);
-	    for (BakedQuad quad : model.getQuads(state, dir, random, ModelData.EMPTY, type)) {
+	// 1.21.5: BakedModel and its getRenderTypes/getQuads(state, side, random,
+	// ModelData, type) are gone.
+	// A block state now yields BlockModelPart list via collectParts, and each part
+	// answers getQuads(side)
+	// — the same shape vanilla's own ModelBlockRenderer.renderModel walks (parts ->
+	// every direction, then
+	// the null/ambient pass). The render layer comes from the state instead of the
+	// model, which is what
+	// the chunk builder itself uses, so glass still draws translucent and leaves
+	// cutout.
+	BlockStateModel model = minecraft().getBlockRenderer().getBlockModel(state);
+	VertexConsumer consumer = buffer.getBuffer(ItemBlockRenderTypes.getChunkRenderType(state));
+	for (BlockModelPart part : model.collectParts(RandomSource.create(42))) {
+	    for (BakedQuad quad : part.getQuads(dir)) {
 		float r = 1.0F, g = 1.0F, b = 1.0F;
 		if (quad.isTinted()) {
 		    int color = minecraft().getBlockColors().getColor(state, level, tile.getBlockPos(),
-			    quad.getTintIndex());
+			    quad.tintIndex());
 		    r = (color >> 16 & 255) / 255.0F;
 		    g = (color >> 8 & 255) / 255.0F;
 		    b = (color & 255) / 255.0F;
 		}
-		float shade = level.getShade(quad.getDirection(), quad.isShade());
+		float shade = level.getShade(quad.direction(), quad.shade());
 		consumer.putBulkData(stack.last(), quad, r * shade, g * shade, b * shade, 1.0F, light, overlay, true);
 	    }
 	}
