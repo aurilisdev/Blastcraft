@@ -20,6 +20,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.RenderTypeHelper;
 import voltaic.client.render.AbstractTileRenderer;
 
 public class RenderCamoflage extends AbstractTileRenderer<TileCamoflauge> {
@@ -76,7 +77,12 @@ public class RenderCamoflage extends AbstractTileRenderer<TileCamoflauge> {
 	// the chunk builder itself uses, so glass still draws translucent and leaves
 	// cutout.
 	BlockStateModel model = minecraft().getBlockRenderer().getBlockModel(state);
-	VertexConsumer consumer = buffer.getBuffer(ItemBlockRenderTypes.getChunkRenderType(state));
+	// 1.21.8: getChunkRenderType now returns a ChunkSectionLayer; RenderTypeHelper
+	// maps it back to a block RenderType.
+	// TODO(1.21.8-open-question): confirm glass draws translucent and camo cutout
+	// in-game (visual parity unverified).
+	VertexConsumer consumer = buffer
+		.getBuffer(RenderTypeHelper.getMovingBlockRenderType(ItemBlockRenderTypes.getChunkRenderType(state)));
 	for (BlockModelPart part : model.collectParts(RandomSource.create(42))) {
 	    for (BakedQuad quad : part.getQuads(dir)) {
 		float r = 1.0F, g = 1.0F, b = 1.0F;

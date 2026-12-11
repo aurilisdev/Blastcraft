@@ -18,7 +18,7 @@ public class BlastcraftTagsProvider {
 	    CompletableFuture<HolderLookup.Provider> lookupProvider) {
 	BlastcraftBlockTagsProvider blockProvider = new BlastcraftBlockTagsProvider(output, lookupProvider);
 	event.addProvider(blockProvider);
-	event.addProvider(new BlastcraftItemTagsProvider(output, lookupProvider, blockProvider));
+	event.addProvider(new BlastcraftItemTagsProvider(output, lookupProvider));
 	event.addProvider(new BlastcraftFluidTagsProvider(output, lookupProvider));
     }
 

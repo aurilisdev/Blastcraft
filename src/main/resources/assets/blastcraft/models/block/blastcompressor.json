@@ -3,6 +3,7 @@
 	"parent": "block/cube_all",
 	"texture_size": [64, 64],
 	"textures": {
+		"all": "blastcraft:block/model/blastcompressor",
 		"0": "blastcraft:block/model/blastcompressor",
 		"particle": "voltaic:block/steelcasing"
 	},

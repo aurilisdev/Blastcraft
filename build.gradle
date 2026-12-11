@@ -2,7 +2,7 @@ plugins {
     id 'java-library'
     id 'idea'
     id 'maven-publish'
-    alias(libs.plugins.userdev)
+    alias(libs.plugins.moddev)
 }
 
 tasks.named('wrapper', Wrapper).configure {
@@ -13,6 +13,7 @@ tasks.named('wrapper', Wrapper).configure {
     // (Verify by checking gradle/wrapper/gradle-wrapper.properties to see if distributionUrl now points to `-all`)
     distributionType = Wrapper.DistributionType.BIN
 }
+
 var minecraft_version = libs.versions.minecraft.get()
 var minecraft_version_range = libs.versions.minecraftRange.get()
 var neo_version = libs.versions.neoforge.get()
@@ -22,48 +23,58 @@ var loader_version_range = libs.versions.loaderRange.get()
 group = mod_group_id
 version = "${minecraft_version}-" + mod_version
 
-libsDirName = "../output"
-distsDirName = "../output"
-
 repositories {
     mavenLocal()
 }
 
 base {
+    libsDirectory = layout.projectDirectory.dir('output')
+    distsDirectory = libsDirectory
+
     archivesName = mod_id
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
-runs {
+// ModDevGradle. NeoForge is placed on the compile/runtime classpath automatically from
+// `neoForge.version`; access transformers are auto-detected from
+// src/main/resources/META-INF/accesstransformer.cfg, so the old
+// minecraft.accessTransformers.file wiring is gone.
+neoForge {
+    version = neo_version
 
-    configureEach {
+    runs {
 
-        systemProperty 'forge.logging.markers', 'REGISTRIES'
+        configureEach {
 
-        systemProperty 'forge.logging.console.level', 'debug'
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
 
-        modSource project.sourceSets.main
-    }
+            // NeoForge 21.8 removed runtime member-stripping for @OnlyIn and raises a
+            // blocking mod-loading warnings dialog for any mod that still uses it, halting
+            // the dev client before the main menu. These mods use @OnlyIn only as a dist
+            // marker and never relied on the stripped behaviour, so hide the dialog via the
+            // loader flag; diagnostics still log to file (see OnlyInWarningsHandler).
+            systemProperty 'neoforge.warnings.onlyin.hide', 'true'
 
-    client {
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
 
-        systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
 
-    }
+        server {
+            server()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            //programArgument '--nogui'
 
-    server {
+        }
 
-        systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
-        programArgument '--nogui'
-
-    }
-
-    gameTestServer {
-
-        systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
-
-    }
+        gameTestServer {
+            type = "gameTestServer"
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
 
     // MC 1.21.4 split data generation in two. The old 'data' run type no longer exists;
     // it is replaced by clientData and serverData. NeoGradle infers the run type from the
@@ -72,22 +83,26 @@ runs {
     // Per the NeoForge 21.4 release notes, split datagen is supported but discouraged:
     // it needs two runs and writes two output folders. The recommended setup is to
     // generate BOTH client assets and server data from a single clientData run, which is
-    // what Ballistix does - DataGenerators registers every provider on
+    // what Blastcraft does - DataGenerators registers every provider on
     // GatherDataEvent.Client (same approach as the already-ported Voltaic, Electrodynamics,
-    // Nuclear Science and Modular Forcefields).
+    // Nuclear Science, Modular Forcefields, Ballistix and Assembly-Line).
     //
     // NOTE: '--existing-mod' had to be dropped. MC 1.21.4's net.minecraft.client.data.Main
     // only accepts help/client/all/output/existing/gameDir/mod/flat/assetIndex/assetsDir/
     // validate, so joptsimple aborts the whole run before any provider executes.
-    clientData {
+    //
+    // ModDevGradle names this run "data", so the task is `gradlew runData` (the 1.21.5
+    // NeoGradle port exposed `runClientData`).
+    data {
+        clientData()
+        programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+    }
+}
 
-        arguments.addAll(
-                '--mod', project.mod_id,
-                '--all',
-                '--output', file('src/generated/resources/').getAbsolutePath(),
-                '--existing', file('src/main/resources/').getAbsolutePath()
-        )
-
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
     }
 }
 
@@ -97,15 +112,17 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 
+
 dependencies {
-    implementation "voltaic:Voltaic:1.21.5-1.2.4"
-    implementation "electrodynamics:Electrodynamics:1.21.5-1.1.1"
+    implementation "voltaic:Voltaic:1.21.8-1.2.4"
+    implementation "electrodynamics:Electrodynamics:1.21.8-1.1.1"
 
 
     implementation libs.neo.neoforge
     compileOnly libs.bundles.jeiApi
     localRuntime libs.jei
 }
+
 
 tasks.register('sourcesJar', Jar).configure {
     dependsOn classes
@@ -118,9 +135,8 @@ tasks.register('deobfJar', Jar).configure {
     archiveClassifier = 'deobf'
 }
 
-tasks.named('publish').configure {
-    dependsOn 'reobfJar'
-}
+// ModDevGradle produces the mod jar directly (no separate reobfJar task as in NeoGradle),
+// so publish no longer needs to depend on a reobfuscation step.
 
 
 tasks.withType(ProcessResources).configureEach {
@@ -164,6 +180,7 @@ publishing {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+    // MIGRATION DIAGNOSTIC: raise javac error cap so the full error list is visible (default stops at 100).
     options.compilerArgs.addAll(['-Xmaxerrs', '10000', '-Xmaxwarns', '10000'])
 }
 

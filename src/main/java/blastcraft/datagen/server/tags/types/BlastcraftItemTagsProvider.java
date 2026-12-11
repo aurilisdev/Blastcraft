@@ -13,15 +13,13 @@ import blastcraft.registers.BlastcraftItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.tags.ItemTagsProvider;
-import net.neoforged.neoforge.common.data.BlockTagsProvider;
+import net.neoforged.neoforge.common.data.ItemTagsProvider;
 import voltaic.common.tags.VoltaicTags;
 
 public class BlastcraftItemTagsProvider extends ItemTagsProvider {
 
-    public BlastcraftItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider,
-	    BlockTagsProvider provider) {
-	super(output, lookupProvider, provider.contentsGetter(), Blastcraft.ID);
+    public BlastcraftItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+	super(output, lookupProvider, Blastcraft.ID);
     }
 
     @Override
