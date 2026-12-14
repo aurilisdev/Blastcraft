@@ -94,7 +94,7 @@ public class RenderCamoflage extends AbstractTileRenderer<TileCamoflauge> {
 		    b = (color & 255) / 255.0F;
 		}
 		float shade = level.getShade(quad.direction(), quad.shade());
-		consumer.putBulkData(stack.last(), quad, r * shade, g * shade, b * shade, 1.0F, light, overlay, true);
+		consumer.putBulkData(stack.last(), quad, r * shade, g * shade, b * shade, 1.0F, light, overlay);
 	    }
 	}
     }

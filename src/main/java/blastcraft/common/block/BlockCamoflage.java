@@ -10,7 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -40,7 +40,7 @@ public class BlockCamoflage extends GenericEntityBlock {
 
     // 1.21.4: Block.<init> consumes Properties.setId(...), so every registrable
     // block needs its id threaded in before construction.
-    public BlockCamoflage(ResourceLocation id) {
+    public BlockCamoflage(Identifier id) {
 	super(Properties.ofFullCopy(Blocks.WHITE_WOOL).strength(0.3f, 1.0f).sound(SoundType.WOOL)
 		.isRedstoneConductor((a, b, c) -> false).noOcclusion().setId(ResourceKey.create(Registries.BLOCK, id)));
     }
@@ -118,7 +118,7 @@ public class BlockCamoflage extends GenericEntityBlock {
 	    if (camo.getCamoBlock().is(block)) {
 		return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
 	    }
-	    if (!level.isClientSide) {
+	    if (!level.isClientSide()) {
 		camo.setCamoBlock(stateForPlacement);
 		level.playSound(null, pos, block.defaultBlockState().getSoundType().getPlaceSound(), SoundSource.BLOCKS,
 			1.0F, 1.0F);
@@ -126,7 +126,7 @@ public class BlockCamoflage extends GenericEntityBlock {
 	    }
 	    return InteractionResult.CONSUME;
 	}
-	if (!level.isClientSide) {
+	if (!level.isClientSide()) {
 	    state = state.setValue(BlastcraftBlockStates.HASCAMOFLAUGE, true);
 	    camo.setCamoBlock(stateForPlacement);
 	    level.playSound(null, pos, block.defaultBlockState().getSoundType().getPlaceSound(), SoundSource.BLOCKS,

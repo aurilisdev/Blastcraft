@@ -4,7 +4,7 @@ import java.util.List;
 
 import blastcraft.Blastcraft;
 import blastcraft.registers.BlastcraftRecipies;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -19,7 +19,7 @@ import voltaic.common.recipe.recipeutils.ProbableItem;
 public class BlastCompressorRecipe extends Item2ItemRecipe {
 
     public static final String RECIPE_GROUP = "blast_compressor_recipe";
-    public static final ResourceLocation RECIPE_ID = Blastcraft.rl(RECIPE_GROUP);
+    public static final Identifier RECIPE_ID = Blastcraft.rl(RECIPE_GROUP);
 
     public BlastCompressorRecipe(String group, List<CountableIngredient> inputs, ItemStack output, double experience,
 	    int ticks, double usagePerTick, List<ProbableItem> itemBiproducts, List<ProbableFluid> fluidBiproducts,

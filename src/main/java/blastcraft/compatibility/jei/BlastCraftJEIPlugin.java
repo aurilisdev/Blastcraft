@@ -19,7 +19,7 @@ import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -28,10 +28,10 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 @JeiPlugin
 public class BlastCraftJEIPlugin implements IModPlugin {
 
-    public static final ResourceLocation ID = Blastcraft.rl("jei");
+    public static final Identifier ID = Blastcraft.rl("jei");
 
     @Override
-    public ResourceLocation getPluginUid() {
+    public Identifier getPluginUid() {
 	return ID;
     }
 

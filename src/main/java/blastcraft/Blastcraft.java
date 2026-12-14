@@ -6,7 +6,7 @@ import blastcraft.common.settings.BlastcraftConfig;
 import blastcraft.common.tag.BlastcraftTags;
 import blastcraft.registers.BlastcraftRecipies;
 import blastcraft.registers.UnifiedBlastcraftRegister;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.IEventBus;
@@ -34,7 +34,7 @@ public final class Blastcraft {
 
     public Blastcraft(IEventBus bus, ModContainer container) {
 	container.registerConfig(ModConfig.Type.COMMON, BlastcraftConfig.getInstance().SPEC);
-	if (FMLEnvironment.dist == Dist.CLIENT) {
+	if (FMLEnvironment.getDist() == Dist.CLIENT) {
 	    container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
 	}
 	BlastcraftBlockStates.init();
@@ -68,7 +68,7 @@ public final class Blastcraft {
     public static void onLoadEvent(FMLLoadCompleteEvent event) {
     }
 
-    public static final ResourceLocation rl(String path) {
-	return ResourceLocation.fromNamespaceAndPath(Blastcraft.ID, path);
+    public static final Identifier rl(String path) {
+	return Identifier.fromNamespaceAndPath(Blastcraft.ID, path);
     }
 }

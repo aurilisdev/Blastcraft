@@ -115,7 +115,7 @@ public class BlastcraftBlocks {
 		    id -> new BlockCustomGlass(subtype.hardness, subtype.resistance, id)));
     public static final DeferredHolder<Block, PressurePlateBlock> BLOCK_GLASSPRESSUREPLATE = BLOCKS.register(
 	    "glasspressureplate",
-	    id -> new PressurePlateBlock(BlockSetType.STONE, Properties.ofFullCopy(Blocks.GLASS).noCollission()
+	    id -> new PressurePlateBlock(BlockSetType.STONE, Properties.ofFullCopy(Blocks.GLASS).noCollision()
 		    .strength(0.5F).sound(SoundType.GLASS).setId(ResourceKey.create(Registries.BLOCK, id))));
     public static final DeferredHolder<Block, BlockSpike> BLOCK_SPIKE = BLOCKS.register("spike", BlockSpike::new);
     public static final DeferredHolder<Block, BlockSpikeFire> BLOCK_FIRESPIKE = BLOCKS.register("spikefire",

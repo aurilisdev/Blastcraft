@@ -3,7 +3,7 @@ package blastcraft.common.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -22,7 +22,7 @@ public class BlockSpike extends Block {
 
     // 1.21.4: Block.<init> consumes Properties.setId(...), so every registrable
     // block needs its id threaded in before construction.
-    public BlockSpike(ResourceLocation id) {
+    public BlockSpike(Identifier id) {
 	super(Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(1F).sound(SoundType.METAL).noOcclusion()
 		.setId(ResourceKey.create(Registries.BLOCK, id)));
     }
@@ -40,7 +40,7 @@ public class BlockSpike extends Block {
     }
 
     public static class BlockSpikeFire extends BlockSpike {
-	public BlockSpikeFire(ResourceLocation id) {
+	public BlockSpikeFire(Identifier id) {
 	    super(id);
 	}
 
@@ -54,7 +54,7 @@ public class BlockSpike extends Block {
     }
 
     public static class BlockSpikePoison extends BlockSpike {
-	public BlockSpikePoison(ResourceLocation id) {
+	public BlockSpikePoison(Identifier id) {
 	    super(id);
 	}
 
