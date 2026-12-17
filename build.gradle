@@ -34,7 +34,7 @@ base {
     archivesName = mod_id
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 // ModDevGradle. NeoForge is placed on the compile/runtime classpath automatically from
 // `neoForge.version`; access transformers are auto-detected from
@@ -67,7 +67,7 @@ neoForge {
         server {
             server()
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-            //programArgument '--nogui'
+            programArgument '--nogui'
 
         }
 
@@ -108,14 +108,24 @@ neoForge {
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
+// 26.1 campaign: isolate game directories for unattended client/server gate runs via
+// -PgameDir=<absolute path>. Without the property, runs use the default `run` directory.
+tasks.matching { it.hasProperty('gameDirectory') }.configureEach { t ->
+    if (project.hasProperty('gameDir')) {
+        def dir = project.layout.projectDirectory.dir(project.property('gameDir').toString())
+        t.gameDirectory.set(dir)
+        logger.lifecycle("[campaign] run '{}' gameDirectory overridden to {}", t.name, dir.asFile.absolutePath)
+    }
+}
+
 configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 
 
 dependencies {
-    implementation "voltaic:Voltaic:1.21.11-1.2.4"
-    implementation "electrodynamics:Electrodynamics:1.21.11-1.1.1"
+    implementation "voltaic:Voltaic:26.1-1.2.4"
+    implementation "electrodynamics:Electrodynamics:26.1-1.1.1"
 
 
     implementation libs.neo.neoforge

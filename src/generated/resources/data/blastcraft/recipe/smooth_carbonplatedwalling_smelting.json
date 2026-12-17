@@ -6,7 +6,6 @@
   "group": "blastcraft",
   "ingredient": "blastcraft:carbonplatedwallbase",
   "result": {
-    "count": 1,
     "id": "blastcraft:carbonplatedwallsmooth"
   }
 }

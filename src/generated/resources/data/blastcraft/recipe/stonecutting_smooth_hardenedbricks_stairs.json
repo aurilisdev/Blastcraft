@@ -2,7 +2,6 @@
   "type": "minecraft:stonecutting",
   "ingredient": "#c:hardened_blocks/smooth_solid_hardened_bricks",
   "result": {
-    "count": 1,
     "id": "blastcraft:hardenedbrickssmooth_stairs"
   }
 }

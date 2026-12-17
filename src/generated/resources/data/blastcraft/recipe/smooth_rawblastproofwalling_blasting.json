@@ -6,7 +6,6 @@
   "group": "blastcraft",
   "ingredient": "blastcraft:rawblastproofwallbase",
   "result": {
-    "count": 1,
     "id": "blastcraft:rawblastproofwallsmooth"
   }
 }

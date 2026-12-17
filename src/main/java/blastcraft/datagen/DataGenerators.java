@@ -21,6 +21,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import voltaic.datagen.utils.client.BaseLangKeyProvider;
+import voltaic.datagen.utils.server.DataGenComponents;
 
 /**
  * MC 1.21.4 split datagen into GatherDataEvent.Client / GatherDataEvent.Server
@@ -47,7 +48,12 @@ public class DataGenerators {
 
 	PackOutput output = event.getGenerator().getPackOutput();
 
-	CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
+	// MC 26.1: Holder.Reference#components() is null until the default components are
+	// bound, which crashes datagen providers that build ItemStacks ("Components not
+	// bound yet"). Same wrap as Electrodynamics, Nuclear Science, Ballistix and
+	// Assembly-Line.
+	CompletableFuture<HolderLookup.Provider> lookupProvider = DataGenComponents.bindDefaultComponents(
+		event.getLookupProvider());
 
 	event.addProvider(new LootTableProvider(output, Collections.emptySet(), List.of(
 		new LootTableProvider.SubProviderEntry(BlastcraftLootTablesProvider::new, LootContextParamSets.BLOCK)),

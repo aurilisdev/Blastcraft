@@ -6,7 +6,6 @@
   "group": "blastcraft",
   "ingredient": "blastcraft:hardenedbricksbase",
   "result": {
-    "count": 1,
     "id": "blastcraft:hardenedbrickssmooth"
   }
 }

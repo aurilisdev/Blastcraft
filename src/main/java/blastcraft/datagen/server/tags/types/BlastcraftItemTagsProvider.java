@@ -14,7 +14,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.ItemTagsProvider;
-import voltaic.common.tags.VoltaicTags;
 
 public class BlastcraftItemTagsProvider extends ItemTagsProvider {
 
@@ -114,18 +113,6 @@ public class BlastcraftItemTagsProvider extends ItemTagsProvider {
 		BlastcraftItems.ITEMS_HARDENEDBRICKS.getValue(SubtypeHardenedBricks.smooth)
 	//
 	);
-
-	// 1.21.4 trap: recipe ingredients resolve tag references EAGERLY at decode time
-	// (HolderSetCodec.lookupTag), so concretemix_netherite_electro's
-	// c:dusts/netherite key
-	// fails the whole file if no dependency ships that tag - neither Volt nor
-	// Electrodynamics
-	// does. Ship an empty declaration here; NeoForge merges tag files across mods,
-	// so any
-	// mod that later populates this conventional tag unions its entries in
-	// automatically.
-	tag(VoltaicTags.Items.DUST_NETHERITE);
-
     }
 
 }

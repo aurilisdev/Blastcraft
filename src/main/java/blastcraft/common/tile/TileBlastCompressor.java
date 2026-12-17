@@ -54,13 +54,13 @@ public class TileBlastCompressor extends GenericTile implements ITickableSound {
 
     protected void tickClient(Level level, ComponentTickable tickable) {
 	boolean running = shouldPlaySound();
-	if (running && level.random.nextDouble() < 0.15) {
+	if (running && level.getRandom().nextDouble() < 0.15) {
 	    Direction direction = getFacing();
-	    double d4 = level.random.nextDouble();
+	    double d4 = level.getRandom().nextDouble();
 	    double d5 = direction.getAxis() == Direction.Axis.X
 		    ? direction.getStepX() * (direction.getStepX() == -1 ? 0 : 1)
 		    : d4;
-	    double d6 = level.random.nextDouble();
+	    double d6 = level.getRandom().nextDouble();
 	    double d7 = direction.getAxis() == Direction.Axis.Z
 		    ? direction.getStepZ() * (direction.getStepZ() == -1 ? 0 : 1)
 		    : d4;
