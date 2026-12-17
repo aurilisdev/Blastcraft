@@ -160,7 +160,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.addKey('G', Tags.Items.GRAVELS)
 		//
-		.addKey('M', VoltaicTags.Items.DUST_NETHERITE)
+		.addKey('M', VoltaicTags.Items.DUST_NETHERITE_SCRAP)
 		//
 		.addConditions(ELECTRO_LOADED)
 		//

@@ -4,7 +4,6 @@ import blastcraft.Blastcraft;
 import blastcraft.prefab.utils.RecipeUtils;
 import net.minecraft.world.item.crafting.RecipeMap;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -22,7 +21,6 @@ import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
  * Copied from the Electrodynamics port
  * (electrodynamics.client.ClientRecipeMapCache).
  */
-@OnlyIn(Dist.CLIENT)
 @EventBusSubscriber(modid = Blastcraft.ID, value = Dist.CLIENT)
 public class ClientRecipeMapCache {
 

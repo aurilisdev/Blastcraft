@@ -30,7 +30,10 @@ public class BlastcraftRecipies {
     // so the
     // Recipe<VoltaicRecipe>-generic accessors on BlastCompressorRecipe can return
     // it.
+    // MC 26.1: RecipeSerializer is a record, not an interface - register the codec
+    // pair through
+    // Voltaic's toSerializer() bridge, same as Electrodynamics and Nuclear Science.
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BlastCompressorRecipe>> BLAST_COMPRESSOR_SERIALIZER = RECIPE_SERIALIZER
 	    .register(BlastCompressorRecipe.RECIPE_GROUP,
-		    () -> new Item2ItemRecipeSerializer<BlastCompressorRecipe>(BlastCompressorRecipe::new));
+		    () -> new Item2ItemRecipeSerializer<BlastCompressorRecipe>(BlastCompressorRecipe::new).toSerializer());
 }

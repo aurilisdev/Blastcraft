@@ -1,5 +1,5 @@
-@NothingNullByDefault
+@NullMarked
 
 package blastcraft.common.tag;
 
-import voltaic.api.annotation.NothingNullByDefault;
+import org.jspecify.annotations.NullMarked;
