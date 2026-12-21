@@ -16,7 +16,7 @@ displayName="${mod_name}" #mandatory
 
 displayURL="https://github.com/aurilisdev/Blastcraft" #optional
 
-logoFile="blastcraft.png" #optional
+iconFile="blastcraft.png" #optional
 
 credits="Thanks to all contributors. Brazil lang file by FITFC." #optional
 

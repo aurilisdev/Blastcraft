@@ -41,7 +41,9 @@ public class BlockCamoflage extends GenericEntityBlock {
     // 1.21.4: Block.<init> consumes Properties.setId(...), so every registrable
     // block needs its id threaded in before construction.
     public BlockCamoflage(Identifier id) {
-	super(Properties.ofFullCopy(Blocks.WHITE_WOOL).strength(0.3f, 1.0f).sound(SoundType.WOOL)
+	// MC 26.2: the named Blocks constants became per-colour ColorCollection records; the
+	// white wool block is now a record accessor.
+	super(Properties.ofFullCopy(Blocks.WOOL.white()).strength(0.3f, 1.0f).sound(SoundType.WOOL)
 		.isRedstoneConductor((a, b, c) -> false).noOcclusion().setId(ResourceKey.create(Registries.BLOCK, id)));
     }
 

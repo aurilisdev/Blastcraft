@@ -124,8 +124,8 @@ configurations {
 
 
 dependencies {
-    implementation "voltaic:Voltaic:26.1-1.2.4"
-    implementation "electrodynamics:Electrodynamics:26.1-1.1.1"
+    implementation "voltaic:Voltaic:26.2-1.2.4"
+    implementation "electrodynamics:Electrodynamics:26.2-1.1.1"
 
 
     implementation libs.neo.neoforge

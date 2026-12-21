@@ -12,8 +12,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import blastcraft.common.tile.TileCamoflauge;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
@@ -31,6 +29,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import voltaic.client.render.AbstractTileRenderer;
+import voltaic.client.render.GeometryBufferSource;
 
 public class RenderCamoflage extends AbstractTileRenderer<TileCamoflauge> {
 
@@ -39,8 +38,8 @@ public class RenderCamoflage extends AbstractTileRenderer<TileCamoflauge> {
     }
 
     @Override
-    public void render(TileCamoflauge tile, float partialTicks, PoseStack matrixStackIn, MultiBufferSource bufferIn,
-	    int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
+    public void render(TileCamoflauge tile, float partialTicks, PoseStack matrixStackIn,
+	    GeometryBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 
 	if (tile.isCamoAir()) {
 	    return;
@@ -55,10 +54,11 @@ public class RenderCamoflage extends AbstractTileRenderer<TileCamoflauge> {
 
 	int light = combinedLightIn;
 	if (level.isLoaded(tile.getBlockPos())) {
-	    // MC 26.1: LevelRenderer#getLightColor is gone; the static getLightCoords
-	    // overload takes any BlockAndLightGetter (which LevelReader/Level already are)
-	    // and samples the same packed smooth light.
-	    light = LevelRenderer.getLightCoords(level, tile.getBlockPos());
+	    // MC 26.1: LevelRenderer#getLightColor is gone; MC 26.2 also removed the
+	    // LevelRenderer.getLightCoords static - it now lives on LightCoordsUtil and takes
+	    // any BlockAndLightGetter (which LevelReader/Level already are), sampling the
+	    // same packed smooth light.
+	    light = LightCoordsUtil.getLightCoords(level, tile.getBlockPos());
 	}
 	int emission = camo.getLightEmission(level, tile.getBlockPos());
 	if (emission > 0) {
@@ -78,7 +78,7 @@ public class RenderCamoflage extends AbstractTileRenderer<TileCamoflauge> {
     }
 
     private void renderFace(TileCamoflauge tile, Level level, BlockState state, @Nullable Direction dir,
-	    PoseStack stack, MultiBufferSource buffer, int light, int overlay) {
+	    PoseStack stack, GeometryBufferSource buffer, int light, int overlay) {
 	// 1.21.5: BakedModel and its getRenderTypes/getQuads(state, side, random,
 	// ModelData, type) are gone.
 	// A block state now yields BlockStateModelParts from the model set, and each part

@@ -9,16 +9,30 @@ import blastcraft.common.block.subtype.SubtypeConcrete;
 import blastcraft.common.block.subtype.SubtypeHardenedBricks;
 import blastcraft.common.block.subtype.SubtypeRawBlastproofWall;
 import blastcraft.common.tag.BlastcraftTags;
+import blastcraft.datagen.server.tags.ValueTagAppender;
 import blastcraft.registers.BlastcraftItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderLookup.Provider;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.common.data.ItemTagsProvider;
 
 public class BlastcraftItemTagsProvider extends ItemTagsProvider {
 
     public BlastcraftItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
 	super(output, lookupProvider, Blastcraft.ID);
+    }
+
+    // MC 26.2: tag datagen adds ResourceKeys, not runtime values. The covariant appender keeps the
+    // value-based add(...) call sites below unchanged (same pattern as the other campaign mods).
+    @Override
+    protected ValueTagAppender<Item> tag(TagKey<Item> tag) {
+	return new ValueTagAppender<>(super.tag(tag),
+		value -> ResourceKey.create(Registries.ITEM, BuiltInRegistries.ITEM.getKey(value)));
     }
 
     @Override
