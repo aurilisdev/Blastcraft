@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "C": "#minecraft:coals",
     "W": "#c:hardened_blocks/solid_blastproof_walls"

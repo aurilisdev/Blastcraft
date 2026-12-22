@@ -2,7 +2,6 @@ package blastcraft.common.block;
 
 import org.jspecify.annotations.Nullable;
 
-import com.mojang.serialization.MapCodec;
 
 import blastcraft.common.tile.TileCamoflauge;
 import blastcraft.registers.BlastcraftBlocks;
@@ -143,12 +142,6 @@ public class BlockCamoflage extends GenericEntityBlock {
     protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
 	super.createBlockStateDefinition(builder);
 	builder.add(BlastcraftBlockStates.HASCAMOFLAUGE, BlastcraftBlockStates.ISWALKTHROUGHABLE);
-    }
-
-    @SuppressWarnings("null")
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-	return null;
     }
 
     @Override

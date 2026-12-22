@@ -8,7 +8,7 @@ import blastcraft.common.block.subtype.SubtypeHardenedBricks;
 import blastcraft.common.block.subtype.SubtypeRawBlastproofWall;
 import blastcraft.common.tag.BlastcraftTags;
 import blastcraft.registers.BlastcraftItems;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.data.recipes.RecipeOutput;
 import voltaic.datagen.utils.server.recipe.AbstractRecipeGenerator;
 import voltaic.datagen.utils.server.recipe.SingleItemRecipeBuilder;
@@ -17,7 +17,7 @@ import voltaic.datagen.utils.server.recipe.VoltaicRecipeIngredients;
 public class BlastcraftStonecuttingRecipes extends AbstractRecipeGenerator {
 
     @Override
-    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
+    public void addRecipes(RecipeOutput output, BootstrapContextAccess registries) {
 
 	/* HARDENED BRICKS */
 

@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shapeless",
-  "category": "misc",
   "ingredients": [
     "#c:glass_blocks",
     "#c:hardened_blocks/solid_carbon_plated_walls"

@@ -5,7 +5,7 @@ import blastcraft.common.block.subtype.SubtypeConcrete;
 import blastcraft.common.tag.BlastcraftTags;
 import blastcraft.registers.BlastcraftItems;
 import electrodynamics.datagen.server.recipe.types.custom.fluid2item.ElectrodynamicsChemicalCrystallizerRecipes;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.world.item.ItemStack;
 
@@ -16,7 +16,7 @@ public class BlastcraftChemicalCrystallizerRecipes extends ElectrodynamicsChemic
     }
 
     @Override
-    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
+    public void addRecipes(RecipeOutput output, BootstrapContextAccess registries) {
 
 	newRecipe(new ItemStack(BlastcraftItems.ITEMS_CONCRETE.getValue(SubtypeConcrete.regular)), 0,
 		CHEMICALCRYSTALLIZER_REQUIRED_TICKS, CHEMICALCRYSTALLIZER_USAGE_PER_TICK, "concrete_regular", modID,

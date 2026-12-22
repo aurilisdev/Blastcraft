@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shapeless",
-  "category": "misc",
   "ingredients": [
     "blastcraft:hardenedbrickspolished_slab",
     "blastcraft:hardenedbrickspolished_slab"

@@ -6,7 +6,7 @@ import blastcraft.common.block.subtype.SubtypeCarbonPlatedWall;
 import blastcraft.common.block.subtype.SubtypeHardenedBricks;
 import blastcraft.common.block.subtype.SubtypeRawBlastproofWall;
 import blastcraft.registers.BlastcraftItems;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.data.recipes.RecipeOutput;
 import voltaic.datagen.utils.server.recipe.AbstractRecipeGenerator;
 import voltaic.datagen.utils.server.recipe.CustomCookingRecipe;
@@ -14,7 +14,7 @@ import voltaic.datagen.utils.server.recipe.CustomCookingRecipe;
 public class BlastcraftSmeltingRecipes extends AbstractRecipeGenerator {
 
     @Override
-    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
+    public void addRecipes(RecipeOutput output, BootstrapContextAccess registries) {
 
 	CustomCookingRecipe.smeltingRecipe(Blastcraft.rl("smooth_blastproofwalling_smelting"), Blastcraft.ID,
 		BlastcraftItems.ITEMS_BLASTPROOFWALL.getValue(SubtypeBlastproofWall.smooth), 0.1F, 200, registries)

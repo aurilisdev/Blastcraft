@@ -127,7 +127,8 @@ public class RenderCamoflage extends AbstractTileRenderer<TileCamoflauge> {
 			b = (color & 255) / 255.0F;
 		    }
 		}
-		float shade = quad.materialInfo().shade() ? lighting.byFace(quad.direction()) : lighting.up();
+		Direction shadeOverride = quad.materialInfo().shadeDirectionOverride();
+		float shade = shadeOverride != null ? lighting.byFace(shadeOverride) : lighting.byFace(quad.direction());
 		quadInstance.setColor(ARGB.colorFromFloat(1.0F, r * shade, g * shade, b * shade));
 		VertexConsumer consumer = buffer.getBuffer(switch (quad.materialInfo().layer()) {
 		    case SOLID -> RenderTypes.solidMovingBlock();

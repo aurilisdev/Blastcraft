@@ -30,7 +30,7 @@ public final class Blastcraft {
     public static final String BALLISTIX_ID = "ballistix";
 
     public Blastcraft(IEventBus bus, ModContainer container) {
-	container.registerConfig(ModConfig.Type.COMMON, BlastcraftConfig.getInstance().SPEC);
+	container.registerConfig(ModConfig.Type.LOCAL, BlastcraftConfig.getInstance().SPEC, "blastcraft-local.toml");
 	if (FMLEnvironment.getDist() == Dist.CLIENT) {
 	    container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
 	}

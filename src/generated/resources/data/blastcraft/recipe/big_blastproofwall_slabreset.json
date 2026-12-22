@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shapeless",
-  "category": "misc",
   "ingredients": [
     "blastcraft:blastproofwallbig_slab",
     "blastcraft:blastproofwallbig_slab"

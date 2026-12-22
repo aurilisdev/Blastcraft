@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "H": "#c:hardened_blocks/solid_hardened_bricks",
     "O": "#c:obsidians"

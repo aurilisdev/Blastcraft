@@ -11,14 +11,14 @@ import blastcraft.common.block.subtype.SubtypeRawBlastproofWall;
 import blastcraft.common.block.subtype.SubtypeWallingGlass;
 import blastcraft.registers.BlastcraftBlocks;
 import blastcraft.registers.BlastcraftTiles;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.world.level.block.Block;
 import voltaic.datagen.utils.server.loottable.BaseLootTablesProvider;
 
 public class BlastcraftLootTablesProvider extends BaseLootTablesProvider {
 
-    public BlastcraftLootTablesProvider(HolderLookup.Provider provider) {
-	super(Blastcraft.ID, provider);
+    public BlastcraftLootTablesProvider(LootTableSubProvider.Context context) {
+	super(Blastcraft.ID, context);
     }
 
     @Override

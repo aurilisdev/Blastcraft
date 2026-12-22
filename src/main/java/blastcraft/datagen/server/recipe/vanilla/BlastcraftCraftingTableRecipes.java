@@ -9,7 +9,7 @@ import blastcraft.common.block.subtype.SubtypeRawBlastproofWall;
 import blastcraft.common.block.subtype.SubtypeWallingGlass;
 import blastcraft.common.tag.BlastcraftTags;
 import blastcraft.registers.BlastcraftItems;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
@@ -28,7 +28,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
     private static final NotCondition ELECTRO_NOT_LOADED = new NotCondition(ELECTRO_LOADED);
 
     @Override
-    public void addRecipes(RecipeOutput output, HolderLookup.Provider registries) {
+    public void addRecipes(RecipeOutput output, BootstrapContextAccess registries) {
 
 	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEM_CAMOFLAGE.get(), 12, registries)
 		//
@@ -273,7 +273,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 
     }
 
-    private static void addMachines(RecipeOutput output, HolderLookup.Provider registries) {
+    private static void addMachines(RecipeOutput output, BootstrapContextAccess registries) {
 
 	ShapedCraftingRecipeBuilder.start(BlastcraftItems.ITEM_BLASTCOMPRESSOR.get(), 1, registries)
 		//
@@ -317,7 +317,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 
     }
 
-    private static void addHardenedBricks(RecipeOutput output, HolderLookup.Provider registries) {
+    private static void addHardenedBricks(RecipeOutput output, BootstrapContextAccess registries) {
 
 	// BASE BRICKS
 
@@ -618,7 +618,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 
     }
 
-    private static void addRawBlastproofWalls(RecipeOutput output, HolderLookup.Provider registries) {
+    private static void addRawBlastproofWalls(RecipeOutput output, BootstrapContextAccess registries) {
 
 	// BASE BRICKS
 
@@ -942,7 +942,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 
     }
 
-    private static void addBlastproofWalls(RecipeOutput output, HolderLookup.Provider registries) {
+    private static void addBlastproofWalls(RecipeOutput output, BootstrapContextAccess registries) {
 
 	// BASE BRICKS
 
@@ -1213,7 +1213,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 
     }
 
-    private static void addCarbonPlatedWalls(RecipeOutput output, HolderLookup.Provider registries) {
+    private static void addCarbonPlatedWalls(RecipeOutput output, BootstrapContextAccess registries) {
 
 	// BASE BRICKS
 
@@ -1506,7 +1506,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.complete(Blastcraft.ID, "reset_carbonplatedwalling", output);
     }
 
-    private static void addConcrete(RecipeOutput output, HolderLookup.Provider registries) {
+    private static void addConcrete(RecipeOutput output, BootstrapContextAccess registries) {
 
 	// REGULAR
 
