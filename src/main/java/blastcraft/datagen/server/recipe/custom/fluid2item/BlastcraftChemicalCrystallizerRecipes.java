@@ -5,8 +5,8 @@ import blastcraft.common.block.subtype.SubtypeConcrete;
 import blastcraft.common.tag.BlastcraftTags;
 import blastcraft.registers.BlastcraftItems;
 import electrodynamics.datagen.server.recipe.types.custom.fluid2item.ElectrodynamicsChemicalCrystallizerRecipes;
-import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.world.item.ItemStack;
 
 public class BlastcraftChemicalCrystallizerRecipes extends ElectrodynamicsChemicalCrystallizerRecipes {

@@ -9,8 +9,8 @@ import blastcraft.common.block.subtype.SubtypeRawBlastproofWall;
 import blastcraft.common.block.subtype.SubtypeWallingGlass;
 import blastcraft.common.tag.BlastcraftTags;
 import blastcraft.registers.BlastcraftItems;
-import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.worldgen.BootstrapContextAccess;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -40,7 +40,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.addKey('W', ItemTags.WOOL)
 		//
-		.addKey('G', Tags.Items.GLASS_BLOCKS)
+		.addKey('G', Tags.BlockItems.GLASS_BLOCKS.item())
 		//
 		.complete(Blastcraft.ID, "camoflage", output);
 
@@ -48,7 +48,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.addPattern("GG")
 		//
-		.addKey('G', Tags.Items.GLASS_BLOCKS)
+		.addKey('G', Tags.BlockItems.GLASS_BLOCKS.item())
 		//
 		.complete(Blastcraft.ID, "glass_pressureplate", output);
 
@@ -122,7 +122,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.addKey('S', ItemTags.SAND)
 		//
-		.addKey('G', Tags.Items.GRAVELS)
+		.addKey('G', Tags.BlockItems.GRAVELS.item())
 		//
 		.addKey('M', VoltaicTags.Items.SLAG)
 		//
@@ -140,7 +140,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.addKey('S', ItemTags.SAND)
 		//
-		.addKey('G', Tags.Items.GRAVELS)
+		.addKey('G', Tags.BlockItems.GRAVELS.item())
 		//
 		.addKey('M', Tags.Items.NUGGETS_IRON)
 		//
@@ -158,7 +158,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.addKey('S', ItemTags.SAND)
 		//
-		.addKey('G', Tags.Items.GRAVELS)
+		.addKey('G', Tags.BlockItems.GRAVELS.item())
 		//
 		.addKey('M', VoltaicTags.Items.DUST_NETHERITE_SCRAP)
 		//
@@ -236,7 +236,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.start(BlastcraftItems.ITEMS_WALLINGGLASS.getValue(SubtypeWallingGlass.blastproofwalling), 1,
 			registries)
 		//
-		.addIngredient(Tags.Items.GLASS_BLOCKS)
+		.addIngredient(Tags.BlockItems.GLASS_BLOCKS.item())
 		//
 		.addIngredient(BlastcraftTags.Items.SOLID_BLASTPROOF_WALLS)
 		//
@@ -246,7 +246,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.start(BlastcraftItems.ITEMS_WALLINGGLASS.getValue(SubtypeWallingGlass.rawblastproofwalling), 1,
 			registries)
 		//
-		.addIngredient(Tags.Items.GLASS_BLOCKS)
+		.addIngredient(Tags.BlockItems.GLASS_BLOCKS.item())
 		//
 		.addIngredient(BlastcraftTags.Items.SOLID_RAW_BLASTPROOF_WALLS)
 		//
@@ -256,7 +256,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		.start(BlastcraftItems.ITEMS_WALLINGGLASS.getValue(SubtypeWallingGlass.carbonplatedwalling), 1,
 			registries)
 		//
-		.addIngredient(Tags.Items.GLASS_BLOCKS)
+		.addIngredient(Tags.BlockItems.GLASS_BLOCKS.item())
 		//
 		.addIngredient(BlastcraftTags.Items.SOLID_CARBON_PLATED_WALLS)
 		//
@@ -265,7 +265,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 	ShapelessCraftingRecipeBuilder
 		.start(BlastcraftItems.ITEMS_WALLINGGLASS.getValue(SubtypeWallingGlass.hardenedbricks), 1, registries)
 		//
-		.addIngredient(Tags.Items.GLASS_BLOCKS)
+		.addIngredient(Tags.BlockItems.GLASS_BLOCKS.item())
 		//
 		.addIngredient(BlastcraftTags.Items.SOLID_HARDENED_BRICKS)
 		//
@@ -330,7 +330,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.addPattern("OBO")
 		//
-		.addKey('O', Tags.Items.OBSIDIANS)
+		.addKey('O', Tags.BlockItems.OBSIDIANS.item())
 		//
 		.addKey('B', Items.BRICKS)
 		//
@@ -633,7 +633,7 @@ public class BlastcraftCraftingTableRecipes extends AbstractRecipeGenerator {
 		//
 		.addKey('H', BlastcraftTags.Items.SOLID_HARDENED_BRICKS)
 		//
-		.addKey('O', Tags.Items.OBSIDIANS)
+		.addKey('O', Tags.BlockItems.OBSIDIANS.item())
 		//
 		.complete(Blastcraft.ID, "base_rawblastproofwalling_obsidian", output);
 

@@ -2,7 +2,6 @@ package blastcraft.common.block;
 
 import org.jspecify.annotations.Nullable;
 
-
 import blastcraft.common.tile.TileCamoflauge;
 import blastcraft.registers.BlastcraftBlocks;
 import net.minecraft.core.BlockPos;
@@ -19,12 +18,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
 import net.minecraft.world.level.pathfinder.PathComputationType;
@@ -40,9 +38,10 @@ public class BlockCamoflage extends GenericEntityBlock {
     // 1.21.4: Block.<init> consumes Properties.setId(...), so every registrable
     // block needs its id threaded in before construction.
     public BlockCamoflage(Identifier id) {
-	// MC 26.2: the named Blocks constants became per-colour ColorCollection records; the
+	// MC 26.2: the named Blocks constants became per-colour ColorCollection
+	// records; the
 	// white wool block is now a record accessor.
-	super(Properties.ofFullCopy(Blocks.WOOL.white()).strength(0.3f, 1.0f).sound(SoundType.WOOL)
+	super(Properties.ofFullCopy(Blocks.WOOL.white()).strength(0.3f, 1.0f).sound(BlockSoundSets.WOOL)
 		.isRedstoneConductor((a, b, c) -> false).noOcclusion().setId(ResourceKey.create(Registries.BLOCK, id)));
     }
 
@@ -121,8 +120,7 @@ public class BlockCamoflage extends GenericEntityBlock {
 	    }
 	    if (!level.isClientSide()) {
 		camo.setCamoBlock(stateForPlacement);
-		level.playSound(null, pos, block.defaultBlockState().getSoundType().getPlaceSound(), SoundSource.BLOCKS,
-			1.0F, 1.0F);
+		playPlaceSound(level, pos, block);
 		level.getChunkSource().getLightEngine().checkBlock(pos);
 	    }
 	    return InteractionResult.CONSUME;
@@ -130,12 +128,18 @@ public class BlockCamoflage extends GenericEntityBlock {
 	if (!level.isClientSide()) {
 	    state = state.setValue(BlastcraftBlockStates.HASCAMOFLAUGE, true);
 	    camo.setCamoBlock(stateForPlacement);
-	    level.playSound(null, pos, block.defaultBlockState().getSoundType().getPlaceSound(), SoundSource.BLOCKS,
-		    1.0F, 1.0F);
+	    playPlaceSound(level, pos, block);
 	    level.setBlockAndUpdate(pos, state);
 	    level.getChunkSource().getLightEngine().checkBlock(pos);
 	}
 	return InteractionResult.CONSUME;
+    }
+
+    // MC 26.4: block sounds now come from per-state datapack sound sets; the old
+    // getSoundType().getPlaceSound() chain is gone.
+    private static void playPlaceSound(Level level, BlockPos pos, Block block) {
+	block.defaultBlockState().getSounds(level, pos, null).placeSound()
+		.ifPresent(sound -> level.playSound(null, pos, sound, SoundSource.BLOCKS, 1.0F, 1.0F));
     }
 
     @Override

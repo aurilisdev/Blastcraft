@@ -38,8 +38,8 @@ public class RenderCamoflage extends AbstractTileRenderer<TileCamoflauge> {
     }
 
     @Override
-    public void render(TileCamoflauge tile, float partialTicks, PoseStack matrixStackIn,
-	    GeometryBufferSource bufferIn, int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
+    public void render(TileCamoflauge tile, float partialTicks, PoseStack matrixStackIn, GeometryBufferSource bufferIn,
+	    int combinedLightIn, int combinedOverlayIn, Vec3 cameraPos) {
 
 	if (tile.isCamoAir()) {
 	    return;
@@ -55,14 +55,16 @@ public class RenderCamoflage extends AbstractTileRenderer<TileCamoflauge> {
 	int light = combinedLightIn;
 	if (level.isLoaded(tile.getBlockPos())) {
 	    // MC 26.1: LevelRenderer#getLightColor is gone; MC 26.2 also removed the
-	    // LevelRenderer.getLightCoords static - it now lives on LightCoordsUtil and takes
+	    // LevelRenderer.getLightCoords static - it now lives on LightCoordsUtil and
+	    // takes
 	    // any BlockAndLightGetter (which LevelReader/Level already are), sampling the
 	    // same packed smooth light.
 	    light = LightCoordsUtil.getLightCoords(level, tile.getBlockPos());
 	}
 	int emission = camo.getLightEmission(level, tile.getBlockPos());
 	if (emission > 0) {
-	    // MC 26.1: the LightTexture constants moved to net.minecraft.util.LightCoordsUtil.
+	    // MC 26.1: the LightTexture constants moved to
+	    // net.minecraft.util.LightCoordsUtil.
 	    int block = Math.max(LightCoordsUtil.block(light), emission);
 	    light = LightCoordsUtil.pack(block, LightCoordsUtil.sky(light));
 	}
@@ -81,26 +83,33 @@ public class RenderCamoflage extends AbstractTileRenderer<TileCamoflauge> {
 	    PoseStack stack, GeometryBufferSource buffer, int light, int overlay) {
 	// 1.21.5: BakedModel and its getRenderTypes/getQuads(state, side, random,
 	// ModelData, type) are gone.
-	// A block state now yields BlockStateModelParts from the model set, and each part
+	// A block state now yields BlockStateModelParts from the model set, and each
+	// part
 	// answers getQuads(side)
 	// — the same shape vanilla's own breaking pass (BlockFeatureRenderer) walks:
 	// collectParts, then
-	// every direction, then the null/ambient pass. MC 26.1 keeps that structure; only
+	// every direction, then the null/ambient pass. MC 26.1 keeps that structure;
+	// only
 	// the seams moved:
-	// - the model comes from getModelManager().getBlockStateModelSet() (getBlockRenderer
+	// - the model comes from getModelManager().getBlockStateModelSet()
+	// (getBlockRenderer
 	// is gone),
-	// - collectParts fills a list instead of returning one and takes the world context
+	// - collectParts fills a list instead of returning one and takes the world
+	// context
 	// vanilla's
 	// own state-driven passes pass (EMPTY/ZERO/AIR — plain block geometry does not
 	// sample the world),
 	// - putBulkData is gone: quads go through putBakedQuad(Pose, BakedQuad,
 	// QuadInstance), the instance
-	// carries the per-quad colour, and the render type comes from each quad's own baked
-	// ChunkSectionLayer (the MFFS/Electro moving-block pattern), so glass still draws
+	// carries the per-quad colour, and the render type comes from each quad's own
+	// baked
+	// ChunkSectionLayer (the MFFS/Electro moving-block pattern), so glass still
+	// draws
 	// translucent and leaves cutout,
 	// - BlockColors#getStateColor is gone: tints resolve through per-state
 	// BlockTintSources (Voltaic GrindedParticle pattern),
-	// - the level.getShade table is gone: ClientLevel#cardinalLighting replaces it with
+	// - the level.getShade table is gone: ClientLevel#cardinalLighting replaces it
+	// with
 	// vanilla's own idiom from BlockModelLighter (shaded quads use their face's
 	// directional factor, unshaded ones the "up" factor).
 	BlockStateModel model = minecraft().getModelManager().getBlockStateModelSet().get(state);
@@ -118,8 +127,8 @@ public class RenderCamoflage extends AbstractTileRenderer<TileCamoflauge> {
 	    for (BakedQuad quad : part.getQuads(dir)) {
 		float r = 1.0F, g = 1.0F, b = 1.0F;
 		if (quad.materialInfo().isTinted()) {
-		    BlockTintSource tintSource = minecraft().getBlockColors()
-			    .getTintSource(state, quad.materialInfo().tintIndex());
+		    BlockTintSource tintSource = minecraft().getBlockColors().getTintSource(state,
+			    quad.materialInfo().tintIndex());
 		    if (tintSource != null) {
 			int color = tintSource.colorInWorld(state, clientLevel, tile.getBlockPos());
 			r = (color >> 16 & 255) / 255.0F;
@@ -128,12 +137,13 @@ public class RenderCamoflage extends AbstractTileRenderer<TileCamoflauge> {
 		    }
 		}
 		Direction shadeOverride = quad.materialInfo().shadeDirectionOverride();
-		float shade = shadeOverride != null ? lighting.byFace(shadeOverride) : lighting.byFace(quad.direction());
+		float shade = shadeOverride != null ? lighting.byFace(shadeOverride)
+			: lighting.byFace(quad.direction());
 		quadInstance.setColor(ARGB.colorFromFloat(1.0F, r * shade, g * shade, b * shade));
 		VertexConsumer consumer = buffer.getBuffer(switch (quad.materialInfo().layer()) {
-		    case SOLID -> RenderTypes.solidMovingBlock();
-		    case CUTOUT -> RenderTypes.cutoutMovingBlock();
-		    case TRANSLUCENT -> RenderTypes.translucentMovingBlock();
+		case SOLID -> RenderTypes.solidMovingBlock();
+		case CUTOUT -> RenderTypes.cutoutMovingBlock();
+		case TRANSLUCENT -> RenderTypes.translucentMovingBlock();
 		});
 		consumer.putBakedQuad(stack.last(), quad, quadInstance);
 	    }

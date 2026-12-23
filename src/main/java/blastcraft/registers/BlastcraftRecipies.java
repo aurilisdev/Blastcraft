@@ -35,5 +35,6 @@ public class BlastcraftRecipies {
     // Voltaic's toSerializer() bridge, same as Electrodynamics and Nuclear Science.
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BlastCompressorRecipe>> BLAST_COMPRESSOR_SERIALIZER = RECIPE_SERIALIZER
 	    .register(BlastCompressorRecipe.RECIPE_GROUP,
-		    () -> new Item2ItemRecipeSerializer<BlastCompressorRecipe>(BlastCompressorRecipe::new).toSerializer());
+		    () -> new Item2ItemRecipeSerializer<BlastCompressorRecipe>(BlastCompressorRecipe::new)
+			    .toSerializer());
 }

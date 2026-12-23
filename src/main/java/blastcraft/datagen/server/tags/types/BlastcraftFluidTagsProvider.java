@@ -2,7 +2,6 @@ package blastcraft.datagen.server.tags.types;
 
 import java.util.concurrent.CompletableFuture;
 
-import blastcraft.Blastcraft;
 import blastcraft.common.tag.BlastcraftTags;
 import blastcraft.datagen.server.tags.ValueTagAppender;
 import blastcraft.registers.BlastcraftFluids;
@@ -19,11 +18,13 @@ import net.minecraft.world.level.material.Fluid;
 public class BlastcraftFluidTagsProvider extends FluidTagsProvider {
 
     public BlastcraftFluidTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-	super(output, lookupProvider, Blastcraft.ID);
+	super(output, lookupProvider);
     }
 
-    // MC 26.2: tag datagen adds ResourceKeys, not runtime values. The covariant appender keeps the
-    // value-based add(...) call sites below unchanged (same pattern as the other campaign mods).
+    // MC 26.2: tag datagen adds ResourceKeys, not runtime values. The covariant
+    // appender keeps the
+    // value-based add(...) call sites below unchanged (same pattern as the other
+    // campaign mods).
     @Override
     protected ValueTagAppender<Fluid> tag(TagKey<Fluid> tag) {
 	return new ValueTagAppender<>(super.tag(tag),

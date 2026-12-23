@@ -12,7 +12,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -23,7 +23,7 @@ public class BlockSpike extends Block {
     // 1.21.4: Block.<init> consumes Properties.setId(...), so every registrable
     // block needs its id threaded in before construction.
     public BlockSpike(Identifier id) {
-	super(Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(1F).sound(SoundType.METAL).noOcclusion()
+	super(Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(1F).sound(BlockSoundSets.METAL).noOcclusion()
 		.setId(ResourceKey.create(Registries.BLOCK, id)));
     }
 

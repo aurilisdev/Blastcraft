@@ -36,6 +36,11 @@ public final class Blastcraft {
 	}
 	BlastcraftBlockStates.init();
 	UnifiedBlastcraftRegister.register(bus);
+	if (FMLEnvironment.getDist() == Dist.CLIENT) {
+	    // MC 26.4: client registry (block entity renderers) registers happen from the
+	    // constructor now that the registration events are gone (NS/AL precedent).
+	    blastcraft.client.BlastcraftClientRegister.registerClientRegistries(bus);
+	}
     }
 
     @SubscribeEvent

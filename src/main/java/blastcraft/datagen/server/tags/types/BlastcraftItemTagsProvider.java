@@ -2,7 +2,6 @@ package blastcraft.datagen.server.tags.types;
 
 import java.util.concurrent.CompletableFuture;
 
-import blastcraft.Blastcraft;
 import blastcraft.common.block.subtype.SubtypeBlastproofWall;
 import blastcraft.common.block.subtype.SubtypeCarbonPlatedWall;
 import blastcraft.common.block.subtype.SubtypeConcrete;
@@ -24,11 +23,13 @@ import net.neoforged.neoforge.common.data.ItemTagsProvider;
 public class BlastcraftItemTagsProvider extends ItemTagsProvider {
 
     public BlastcraftItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-	super(output, lookupProvider, Blastcraft.ID);
+	super(output, lookupProvider);
     }
 
-    // MC 26.2: tag datagen adds ResourceKeys, not runtime values. The covariant appender keeps the
-    // value-based add(...) call sites below unchanged (same pattern as the other campaign mods).
+    // MC 26.2: tag datagen adds ResourceKeys, not runtime values. The covariant
+    // appender keeps the
+    // value-based add(...) call sites below unchanged (same pattern as the other
+    // campaign mods).
     @Override
     protected ValueTagAppender<Item> tag(TagKey<Item> tag) {
 	return new ValueTagAppender<>(super.tag(tag),

@@ -6,20 +6,18 @@ import blastcraft.datagen.server.tags.types.BlastcraftBlockTagsProvider;
 import blastcraft.datagen.server.tags.types.BlastcraftFluidTagsProvider;
 import blastcraft.datagen.server.tags.types.BlastcraftItemTagsProvider;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 public class BlastcraftTagsProvider {
 
-    // 1.21.4: must go through the event's addProvider(T). DataGenerator.addProvider
-    // still requires the leading boolean and is not what GatherDataEvent exposes.
-    // The ExistingFileHelper parameter is gone along with the helper itself.
-    public static void addTagProviders(GatherDataEvent.Client event, PackOutput output,
+    // MC 26.4: addProvider takes a Factory lambda that receives the mod-bound
+    // PackOutput,
+    // so no shared output is held here (NS precedent).
+    public static void addTagProviders(GatherDataEvent.Client event,
 	    CompletableFuture<HolderLookup.Provider> lookupProvider) {
-	BlastcraftBlockTagsProvider blockProvider = new BlastcraftBlockTagsProvider(output, lookupProvider);
-	event.addProvider(blockProvider);
-	event.addProvider(new BlastcraftItemTagsProvider(output, lookupProvider));
-	event.addProvider(new BlastcraftFluidTagsProvider(output, lookupProvider));
+	event.addProvider(tagOutput -> new BlastcraftBlockTagsProvider(tagOutput, lookupProvider));
+	event.addProvider(tagOutput -> new BlastcraftItemTagsProvider(tagOutput, lookupProvider));
+	event.addProvider(tagOutput -> new BlastcraftFluidTagsProvider(tagOutput, lookupProvider));
     }
 
 }
